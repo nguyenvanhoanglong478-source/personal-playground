@@ -24,6 +24,7 @@ import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { useSpotifyStatus } from '../../hooks/useSpotifyStatus';
 import { WorkspaceRoom } from './WorkspaceRoom';
 import { FavoriteGamesCard } from './FavoriteGamesCard';
+import { PokemonPackSection } from '../sections/PokemonPackSection';
 
 interface WorkspacePageProps {
   locale: Locale;
@@ -198,25 +199,26 @@ const WorkspacePage: React.FC<WorkspacePageProps> = ({ locale }) => {
   );
 
   return (
-    <section
-      id="workspace"
-      className="folio-section overflow-x-clip !pb-20 !pt-5 sm:!pb-20 lg:!pt-6"
-      aria-labelledby="workspace-heading"
-    >
-      <div className="folio-container">
-        <div className="folio-section-header !mb-3 grid grid-cols-1 gap-3 !pb-3 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <div className="flex items-center gap-2 font-mono text-[11.5px] font-semibold text-folio-muted">
-              <Sparkles
-                className="h-3.5 w-3.5 text-folio-ink"
-                aria-hidden="true"
-              />
-              <span className="folio-index-label">{t.sectionTag}</span>
+    <>
+      <section
+        id="playground"
+        className="folio-section overflow-x-clip !pb-12 !pt-5 sm:!pb-14 lg:!pt-6"
+        aria-labelledby="playground-heading"
+      >
+        <div className="folio-container">
+          <div className="folio-section-header !mb-3 grid grid-cols-1 gap-3 !pb-3 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <div className="flex items-center gap-2 font-mono text-[11.5px] font-semibold text-folio-muted">
+                <Sparkles
+                  className="h-3.5 w-3.5 text-folio-ink"
+                  aria-hidden="true"
+                />
+                <span className="folio-index-label">{t.sectionTag}</span>
+              </div>
+              <h1 id="playground-heading" className="folio-section-heading">
+                {t.title}
+              </h1>
             </div>
-            <h1 id="workspace-heading" className="folio-section-heading">
-              {t.title}
-            </h1>
-          </div>
 
           <div className="flex flex-wrap items-center gap-2 lg:col-span-5 lg:justify-end">
             <div className="inline-flex min-h-[36px] items-center gap-2 rounded-full border border-folio-border bg-folio-surface px-3 py-1 font-mono text-[11.5px] font-semibold text-folio-ink shadow-soft">
@@ -485,8 +487,11 @@ const WorkspacePage: React.FC<WorkspacePageProps> = ({ locale }) => {
             <FavoriteGamesCard locale={locale} />
           </aside>
         </div>
-      </div>
-    </section>
+        </div>
+      </section>
+
+      <PokemonPackSection locale={locale} />
+    </>
   );
 };
 

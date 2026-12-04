@@ -9,7 +9,6 @@ import { AppTab, Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { Hero } from './components/sections/Hero';
 import { About } from './components/sections/About';
-import { PokemonPackSection } from './components/sections/PokemonPackSection';
 import { Experience } from './components/sections/Experience';
 import { ProjectsBento } from './components/sections/ProjectsBento';
 import { SkillsMatrix } from './components/sections/SkillsMatrix';
@@ -27,7 +26,10 @@ function readInitialTab(): AppTab {
   if (typeof window === 'undefined') return 'profile';
   try {
     const params = new URLSearchParams(window.location.search);
-    return params.get('tab') === 'workspace' ? 'workspace' : 'profile';
+    const tabParam = params.get('tab');
+    return tabParam === 'playground' || tabParam === 'workspace'
+      ? 'playground'
+      : 'profile';
   } catch {
     return 'profile';
   }
@@ -37,8 +39,8 @@ function syncTabQueryUrl(tab: AppTab, clearHash: boolean) {
   if (typeof window === 'undefined') return;
   try {
     const url = new URL(window.location.href);
-    if (tab === 'workspace') {
-      url.searchParams.set('tab', 'workspace');
+    if (tab === 'playground') {
+      url.searchParams.set('tab', 'playground');
     } else {
       url.searchParams.delete('tab');
     }
@@ -143,7 +145,6 @@ export function App() {
     const sectionIds = [
       'hero',
       'about',
-      'packs',
       'experience',
       'projects',
       'skills',
@@ -268,7 +269,6 @@ export function App() {
           <>
             <Hero locale={locale} />
             <About locale={locale} />
-            <PokemonPackSection locale={locale} />
             <Experience locale={locale} />
             <ProjectsBento locale={locale} />
             <SkillsMatrix locale={locale} />
@@ -282,8 +282,8 @@ export function App() {
                 <div className="folio-container">
                   <div className="folio-card flex min-h-[340px] items-center justify-center font-mono text-xs text-folio-muted">
                     {locale === 'vi'
-                      ? 'Đang mở không gian làm việc...'
-                      : 'Loading workspace...'}
+                      ? 'Đang mở Playground...'
+                      : 'Loading Playground...'}
                   </div>
                 </div>
               </section>

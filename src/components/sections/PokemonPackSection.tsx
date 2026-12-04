@@ -31,7 +31,7 @@ export const PokemonPackSection: React.FC<PokemonPackSectionProps> = ({
   return (
     <section
       id="packs"
-      className="folio-section scroll-mt-14 overflow-x-clip"
+      className="folio-section scroll-mt-14 overflow-x-clip !pb-20"
       aria-labelledby="packs-heading"
     >
       <div className="folio-container">

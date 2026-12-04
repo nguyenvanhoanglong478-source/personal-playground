@@ -800,6 +800,19 @@ Cập nhật lần cuối: 2026-11-14
   - Đánh lại chỉ mục tuần tự `01 → 08`, bổ sung mục `Mở thẻ` / `Packs` (`#packs`) vào `Navbar.tsx` và scroll-spy trong `App.tsx`, tinh chỉnh padding & ẩn chữ thương hiệu ở ngưỡng `lg` (`1024px`) để 8 mục điều hướng giữ khoảng thở rộng không bao giờ đụng nút tab `Không gian`.
 - **Kiểm chứng**: `TS_CSS_COMMENTS=0`, `cmd /c "npm run verify"` thoát `0`, Playwright xác nhận `secCenter = unboxCenter = 720px` (`deltaPx = 0`), Navbar không chồng chữ ở cả `1440px` và `1024px` (`leftGap = rightGap = 78px`), `0` tràn ngang và `0` lỗi console/page trên `1440px`, `1024px`, `820px`, `375px` (cả Sáng & Tối).
 
+## 56. Dời Mục Mở Thẻ Pokémon Sang Tab Thứ Hai & Đổi Tên Thành `Playground`
+
+- **Đổi tên `Workspace` → `Playground` (`src/components/layout/Navbar.tsx`, `src/data/workspace.ts`, `src/App.tsx`, `public/sitemap.xml`)**:
+  - Đổi `AppTab` sang `'profile' | 'playground'`, cập nhật nhãn tab song ngữ VI/EN thành `Hồ sơ | Playground` (`Profile | Playground`) và URL query thành `?tab=playground` (giữ đọc tương thích ngược `?tab=workspace` trong `readInitialTab()`).
+  - Cập nhật tiêu đề section phòng pixel trong `WORKSPACE_UI_LABELS` thành `01 / PLAYGROUND` — `Playground của Long` / `Long's Playground` và đổi ID section sang `#playground`.
+  - Cập nhật `public/sitemap.xml` sang `https://longhoang.pages.dev/?tab=playground` (`lastmod: 2026-12-04`).
+- **Dời `PokemonPackSection` sang `Playground` (`src/components/workspace/WorkspacePage.tsx`, `src/components/sections/PokemonPackSection.tsx`, `src/data/profile.ts`)**:
+  - Gỡ `PokemonPackSection` khỏi tab `Hồ sơ` (`src/App.tsx`, khôi phục 7 mục điều hướng & chỉ mục `01 → 07`) để chuyển sang ngay dưới phần phòng pixel trong `WorkspacePage.tsx`, đánh nhãn `02 / GÓC MỞ THẺ POKÉMON` (`02 / POKÉMON PACK CORNER`), giữ căn giữa `max-w-[540px]` và thêm `!pb-20` tạo khoảng thoáng trên `FooterPet`.
+- **Kiểm chứng**:
+  - `TS_CSS_COMMENTS=0`, `UNUSED_PK_CLASSES=[]`, `DOT_GLITTER_BLOCKS=0`, `cmd /c "npm run verify"` thoát `0` (`dist/assets/index-*.js 127.23 kB`, `WorkspacePage-*.js 138.26 kB`, `PokemonPackUnboxer-*.js 65.63 kB`).
+  - Playwright dưới CSP nghiêm ngặt trên `1440px`, `1024px`, `820px`, `375px` (Sáng & Tối): tab `Hồ sơ` sạch `#packs` (`01..07`, 7 link Navbar `leftGap = rightGap = 65px` ở `1440px` và `125px` ở `1024px`), bấm `Playground` đổi URL `?tab=playground` và hiển thị đủ `01 / PLAYGROUND` + `02 / GÓC MỞ THẺ POKÉMON` (`centerDeltaPx = 0`), mở gói + Bộ sưu tập `pack_group` + Phóng to thẻ + đóng bằng `X` trả cuộn sạch sẽ (`bodyOverflow: ''`), cả `?tab=playground` và `?tab=workspace` mở đúng tab `Playground`, `0` lỗi console/page/CSP và `0` tràn ngang.
+
+
 
 
 

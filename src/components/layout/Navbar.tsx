@@ -3,7 +3,7 @@ import { Globe, Menu, Moon, Sun, X } from 'lucide-react';
 import { Locale, PROFILE_DATA, UI_LABELS } from '../../data/profile';
 import { BrandLogo } from './BrandLogo';
 
-export type AppTab = 'profile' | 'workspace';
+export type AppTab = 'profile' | 'playground';
 
 interface NavbarProps {
   locale: Locale;
@@ -19,11 +19,11 @@ interface NavbarProps {
 const TAB_LABELS: Record<Locale, Record<AppTab, string>> = {
   vi: {
     profile: 'Hồ sơ',
-    workspace: 'Không gian',
+    playground: 'Playground',
   },
   en: {
     profile: 'Profile',
-    workspace: 'Workspace',
+    playground: 'Playground',
   },
 };
 
@@ -45,7 +45,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   const navItems = [
     { id: 'hero', label: t.hero },
     { id: 'about', label: t.about },
-    { id: 'packs', label: t.packs },
     { id: 'experience', label: t.experience },
     { id: 'projects', label: t.projects },
     { id: 'skills', label: t.skills },
@@ -127,7 +126,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-label={locale === 'vi' ? 'Chuyển chế độ xem' : 'Switch view'}
             className="inline-flex shrink-0 items-center gap-0.5 rounded-full border border-folio-border bg-folio-elevated p-0.5"
           >
-            {(['profile', 'workspace'] as const).map((tab) => {
+            {(['profile', 'playground'] as const).map((tab) => {
               const isTabActive = activeTab === tab;
               return (
                 <button

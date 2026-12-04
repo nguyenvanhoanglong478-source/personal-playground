@@ -300,8 +300,8 @@ const HOTSPOT_DIALOGUES: Record<RoomHotspotId, Record<Locale, string[]>> = {
 
 export const WORKSPACE_UI_LABELS: Record<Locale, WorkspaceUiLabels> = {
   vi: {
-    sectionTag: 'KHÔNG GIAN CÁ NHÂN',
-    title: 'Góc làm việc của Long',
+    sectionTag: '01 / PLAYGROUND',
+    title: 'Playground của Long',
     autoModeLabel: 'Tự động · Giờ VN',
     gmtSuffix: 'GMT+7',
     spotifyHeader: 'Long đang nghe',
@@ -328,8 +328,8 @@ export const WORKSPACE_UI_LABELS: Record<Locale, WorkspaceUiLabels> = {
     },
   },
   en: {
-    sectionTag: 'PERSONAL WORKSPACE',
-    title: "Long's Workspace",
+    sectionTag: '01 / PLAYGROUND',
+    title: "Long's Playground",
     autoModeLabel: 'Auto · VN Time',
     gmtSuffix: 'GMT+7',
     spotifyHeader: 'Long is listening',

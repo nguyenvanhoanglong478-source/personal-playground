@@ -328,7 +328,7 @@ export const CollectionBinderModal: React.FC<CollectionBinderModalProps> = ({
       >
         <div className="flex items-start justify-between gap-3 border-b border-folio-border pb-3">
           <div className="min-w-0">
-            <h3 className="font-serif text-xl font-bold text-folio-ink">
+            <h3 className="font-serif text-xl font-bold text-folio-heading">
               {t.binderTitle}
             </h3>
             <p className="mt-0.5 font-mono text-[11px] tabular-nums text-folio-muted">
@@ -376,9 +376,9 @@ export const CollectionBinderModal: React.FC<CollectionBinderModalProps> = ({
                 setVisibleCount(BINDER_PAGE_SIZE);
               }}
               aria-pressed={rarityFilter === 'all'}
-              className={`rounded-full border px-2.5 py-1 font-mono text-[10.5px] transition-colors duration-150 ${
+              className={`rounded-none border px-2.5 py-1 font-mono text-[10.5px] transition-colors duration-150 ${
                 rarityFilter === 'all'
-                  ? 'border-folio-strong bg-folio-surface font-semibold text-folio-ink shadow-sm'
+                  ? 'border-folio-strong bg-folio-surface font-semibold text-folio-heading shadow-sm'
                   : 'border-folio-border bg-folio-elevated text-folio-muted hover:text-folio-ink'
               }`}
             >
@@ -397,9 +397,9 @@ export const CollectionBinderModal: React.FC<CollectionBinderModalProps> = ({
                   }}
                   aria-pressed={isSelected}
                   data-tier={tier}
-                  className={`rounded-full border px-2.5 py-1 font-mono text-[10.5px] transition-colors duration-150 ${
+                  className={`rounded-none border px-2.5 py-1 font-mono text-[10.5px] transition-colors duration-150 ${
                     isSelected
-                      ? 'border-folio-strong bg-folio-surface font-semibold text-folio-ink shadow-sm'
+                      ? 'border-folio-strong bg-folio-surface font-semibold text-folio-heading shadow-sm'
                       : 'border-folio-border bg-folio-elevated text-folio-muted hover:text-folio-ink'
                   }`}
                 >

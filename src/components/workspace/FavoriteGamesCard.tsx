@@ -13,11 +13,11 @@ interface FavoriteGamesCardProps {
 
 const LOGO_CONTAINER_CLASS: Record<FavoriteGameItem['logoSurface'], string> = {
   cover:
-    'h-7 w-7 shrink-0 overflow-hidden rounded-[6px] border border-folio-border',
+    'h-7 w-7 shrink-0 overflow-hidden rounded-[var(--radius-card)] border border-folio-border',
   dark:
-    'flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-[6px] border border-folio-border bg-[#16171C] p-0.5',
+    'flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-card)] border border-folio-border bg-[#16171C] p-0.5',
   neutral:
-    'flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-[6px] border border-folio-border bg-folio-surface p-0.5',
+    'flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-card)] border border-folio-border bg-folio-surface p-0.5',
 };
 
 export const FavoriteGamesCard: React.FC<FavoriteGamesCardProps> = ({
@@ -43,7 +43,7 @@ export const FavoriteGamesCard: React.FC<FavoriteGamesCardProps> = ({
           </h2>
         </div>
 
-        <span className="inline-flex shrink-0 items-center rounded-full border border-folio-border bg-folio-elevated px-2 py-0.5 font-mono text-[10.5px] font-semibold tabular-nums text-folio-muted">
+        <span className="inline-flex shrink-0 items-center rounded-none border border-folio-border bg-folio-elevated px-2 py-0.5 font-mono text-[10.5px] font-semibold tabular-nums text-folio-muted">
           {FAVORITE_GAMES.length}
         </span>
       </div>
@@ -60,7 +60,7 @@ export const FavoriteGamesCard: React.FC<FavoriteGamesCardProps> = ({
             >
               <div className="flex min-w-0 items-center gap-2.5">
                 {isFailed ? (
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] border border-folio-border bg-folio-surface font-mono text-[9.5px] font-semibold tracking-tight text-folio-muted">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--radius-card)] border border-folio-border bg-folio-surface font-mono text-[9.5px] font-semibold tracking-tight text-folio-muted">
                     {game.code}
                   </span>
                 ) : (

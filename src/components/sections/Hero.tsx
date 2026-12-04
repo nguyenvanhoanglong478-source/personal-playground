@@ -23,8 +23,8 @@ export const Hero: React.FC<HeroProps> = ({ locale }) => {
             <span>{t.folioTag}</span>
           </div>
 
-          <div className="flex items-center gap-2 rounded-full border border-folio-border bg-folio-surface px-2.5 py-1 font-mono text-[11px] font-semibold text-folio-ink">
-            <span className="inline-flex h-2 w-2 rounded-full bg-folio-ggreen" aria-hidden="true" />
+          <div className="flex items-center gap-2 rounded-none border border-folio-border bg-folio-surface px-2.5 py-1 font-mono text-[11px] font-semibold text-folio-ink">
+            <span className="inline-flex h-2 w-2 rounded-none bg-folio-ggreen" aria-hidden="true" />
             <span>{t.statusAvailable}</span>
           </div>
         </div>
@@ -33,13 +33,13 @@ export const Hero: React.FC<HeroProps> = ({ locale }) => {
           <div className="lg:col-span-7">
             <h1
               id="hero-display-heading"
-              className="font-serif text-[2.5rem] font-bold leading-[1.02] tracking-[-0.03em] text-folio-ink sm:text-5xl lg:text-[4.1rem]"
+              className="font-serif text-[2.5rem] font-bold leading-[1.02] tracking-[-0.03em] text-folio-heading sm:text-5xl lg:text-[4.1rem]"
             >
               {PROFILE_DATA.name}.
             </h1>
 
-            <div className="mt-4 border-l border-folio-border pl-4 sm:pl-6 lg:ml-6">
-              <p className="font-serif text-xl font-normal italic leading-[1.3] text-folio-ink sm:text-2xl lg:text-[1.85rem]">
+            <div className="mt-4 border-l-2 border-folio-accent pl-4 sm:pl-6 lg:ml-6">
+              <p className="font-serif text-xl font-normal italic leading-[1.3] text-folio-heading sm:text-2xl lg:text-[1.85rem]">
                 {PROFILE_DATA.slogan[locale]}
               </p>
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'longhoang-static-v1';
+const CACHE_NAME = 'longhoang-static-v2';
 
 const PRECACHE_URLS = [
   './',

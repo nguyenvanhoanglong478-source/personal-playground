@@ -17,9 +17,9 @@ const PokemonPackUnboxerFallback: React.FC = () => (
     aria-hidden="true"
     className="mx-auto flex w-full max-w-[420px] flex-col items-center gap-3.5"
   >
-    <div className="h-9 w-full rounded-full bg-folio-elevated" />
-    <div className="aspect-[82/112] w-[310px] rounded-2xl bg-folio-elevated/40 sm:w-[328px]" />
-    <div className="h-10 w-full max-w-[400px] rounded-full bg-folio-elevated" />
+    <div className="h-9 w-full rounded-none bg-folio-elevated" />
+    <div className="aspect-[82/112] w-[310px] rounded-[var(--radius-card)] bg-folio-elevated/40 sm:w-[328px]" />
+    <div className="h-10 w-full max-w-[400px] rounded-none bg-folio-elevated" />
   </div>
 );
 

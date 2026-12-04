@@ -142,12 +142,12 @@ export const Contact: React.FC<ContactProps> = ({ locale }) => {
 
             <div className="folio-card google-gradient-hover-border flex min-w-0 flex-1 flex-col justify-between !p-4 sm:!p-5">
               <div>
-                <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-folio-border bg-folio-elevated px-2.5 py-1 font-mono text-[10.5px] font-semibold text-folio-ink">
-                  <span className="inline-flex h-2 w-2 shrink-0 rounded-full bg-folio-ggreen" aria-hidden="true" />
+                <div className="inline-flex max-w-full items-center gap-2 rounded-none border border-folio-border bg-folio-elevated px-2.5 py-1 font-mono text-[10.5px] font-semibold text-folio-ink">
+                  <span className="inline-flex h-2 w-2 shrink-0 rounded-none bg-folio-ggreen" aria-hidden="true" />
                   <span className="leading-snug">{t.availabilityBadge}</span>
                 </div>
 
-                <h3 className="mt-3 font-serif text-lg font-bold text-folio-ink sm:text-xl">
+                <h3 className="mt-3 font-serif text-lg font-bold text-folio-heading sm:text-xl">
                   {t.availabilityTitle}
                 </h3>
 
@@ -155,7 +155,7 @@ export const Contact: React.FC<ContactProps> = ({ locale }) => {
                   {t.availabilityScope.map((item, idx) => (
                     <li key={idx} className="flex items-start gap-2">
                       <span
-                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-folio-ink/50"
+                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-none bg-folio-accent/80"
                         aria-hidden="true"
                       />
                       <span>{item}</span>
@@ -179,7 +179,7 @@ export const Contact: React.FC<ContactProps> = ({ locale }) => {
 
           <div className="folio-card google-gradient-hover-border flex flex-col justify-between !p-4 sm:!p-5 lg:col-span-6">
             <div>
-              <h3 className="font-serif text-lg font-bold text-folio-ink sm:text-xl">
+              <h3 className="font-serif text-lg font-bold text-folio-heading sm:text-xl">
                 {t.composeLabel}
               </h3>
 

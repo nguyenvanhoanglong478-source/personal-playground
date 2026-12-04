@@ -124,7 +124,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div
             role="tablist"
             aria-label={locale === 'vi' ? 'Chuyển chế độ xem' : 'Switch view'}
-            className="inline-flex shrink-0 items-center gap-0.5 rounded-full border border-folio-border bg-folio-elevated p-0.5"
+            className="inline-flex shrink-0 items-center gap-0.5 rounded-none border border-folio-border bg-folio-elevated p-0.5"
           >
             {(['profile', 'playground'] as const).map((tab) => {
               const isTabActive = activeTab === tab;
@@ -135,9 +135,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                   role="tab"
                   aria-selected={isTabActive}
                   onClick={() => handleTabClick(tab)}
-                  className={`min-h-[32px] whitespace-nowrap rounded-full px-2 font-mono text-[11px] transition-colors duration-150 sm:min-h-[30px] sm:px-2.5 ${
+                  className={`min-h-[32px] whitespace-nowrap rounded-none px-2 font-mono text-[11px] transition-colors duration-150 sm:min-h-[30px] sm:px-2.5 ${
                     isTabActive
-                      ? 'border border-folio-border bg-folio-surface font-semibold text-folio-ink shadow-sm'
+                      ? 'border border-folio-strong bg-folio-surface font-semibold text-folio-heading shadow-sm'
                       : 'border border-transparent text-folio-muted hover:text-folio-ink'
                   }`}
                 >
@@ -161,10 +161,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                   href={`#${item.id}`}
                   onClick={(event) => handleSectionLinkClick(event, item.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`whitespace-nowrap rounded-full px-1.5 py-1 font-mono text-[11px] transition-colors duration-150 xl:px-2 ${
+                  className={`whitespace-nowrap rounded-none border px-1.5 py-1 font-mono text-[10.5px] transition-colors duration-150 xl:px-2 xl:text-[11px] ${
                     isActive
-                      ? 'bg-folio-elevated font-semibold text-folio-ink ring-1 ring-folio-border'
-                      : 'text-folio-muted hover:bg-folio-elevated/60 hover:text-folio-ink'
+                      ? 'border-folio-border bg-folio-elevated font-semibold text-folio-heading'
+                      : 'border-transparent text-folio-muted hover:border-folio-border hover:bg-folio-elevated/60 hover:text-folio-ink'
                   }`}
                 >
                   {item.label}

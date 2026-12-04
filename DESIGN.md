@@ -1,50 +1,38 @@
-# DESIGN.md — Long Hoàng Portfolio (Google Modern Gradient)
+# DESIGN.md — Long Hoàng Portfolio (Claude Warm Editorial + Square Architectural Grid)
 
 ## 1. Concept & Hệ Thống Thiết Kế
 
-Trang cá nhân của **Long Hoàng** sử dụng phong cách **Editorial & Staggered Showcase** tỷ lệ gọn sắc nét (`.folio-container` `max-width: 68rem`), kết hợp quầng hào quang **Google Modern Gradient** khu trú phía đầu trang và **chữ viết đơn sắc trung tính** tuyệt đối trên cả **Light Mode** và **Dark Mode**.
+Trang cá nhân của **Long Hoàng** sử dụng phong cách **Warm Editorial & Architectural Grid** tỷ lệ gọn sắc nét (`.folio-container` `max-width: 68rem`), kết hợp bảng màu ấm chuẩn **Claude** (Alabaster `#FAF9F5` / Obsidian `#191817` / Terracotta `#B34E2B` & `#D97757`), hệ thống **border vuông `0px`** (`2px` bo nhẹ ở khung thẻ) và nền động **Lưới Kiến Trúc** tương tác chuột. Riêng thẻ bài Pokémon Hero (`PokemonProfileCard`) được khóa cô lập hoàn toàn để giữ nguyên vẹn mọi chi tiết giải phẫu, font chữ và bo góc cũ.
 
 ### Kiến trúc Bố cục Biên tập
 - **Editorial Cover Hero**: Tên `Long Hoàng.` cỡ chữ tinh gọn (`clamp` tới `4.1rem` trên màn hình lớn) làm neo thị giác bên trái, cụm khẩu hiệu in nghiêng và phần dẫn lùi lề kèm đường kẻ phân cách mảnh, cân bằng đối trọng với thẻ bài Pokémon 3D gọn gàng (`max-w-[350px]`) đặt ở cột phải.
 - **Architectural Columns (`#experience`)**: Cột trái chứa tiêu đề và chỉ mục neo ghim mượt (`position: sticky`) khi cuộn trên màn hình rộng; cột phải trình bày 4 nhóm kinh nghiệm dọc theo trục kẻ mảnh.
 - **Staggered Zig-Zag Showcase (`#projects`)**: 6 dự án bố trí so le trái/phải theo nhịp Zig-Zag (`01, 03, 05` lệch trái; `02, 04, 06` lệch phải và hạ nhịp vừa phải `lg:mt-8`), tích hợp số thứ tự (`01`–`06`) dạng watermark đơn sắc mờ ở góc mỗi thẻ cùng **ảnh giao diện sản phẩm thật tỷ lệ `16:10`** (`public/projects/*.webp`, `1200×750`, tổng `323 KB`, tải trễ `loading="lazy"`, tự phóng nhẹ `scale-[1.03]` khi di chuột và bấm mở hộp xem ảnh toàn màn hình `ProjectLightboxModal` hỗ trợ phím `← / → / Esc`, khóa cuộn Lenis và nút mở bản chạy thử cho 4 web app live).
 
-## 2. Kiểu Chữ (Typography)
+## 2. Kiểu Chữ (Typography — Mẫu 4 Tự Host)
 
-Tự host hoàn toàn **16 tệp `.woff2` (`430.9 KB`, phân mảnh `vietnamese` + `latin`)** ngay tại `public/fonts/` kèm `@font-face` inline và `<link rel="preload" as="font">` cho 3 tệp trọng yếu trong `index.html`, loại bỏ hoàn toàn kết nối ngoài `fonts.googleapis.com` / `fonts.gstatic.com` và chạy tương thích cả root Cloudflare Pages lẫn subpath GitHub Pages (`./fonts/*.woff2`):
-- **Display & Editorial Serif**: `Newsreader` (biến thiên `400–700` + italic, tự host) — dùng cho tiêu đề chính và các đề mục lớn.
-- **UI & Body Sans**: `Be Vietnam Pro` (`400–700` + italic, tự host) — tối ưu cho văn bản Tiếng Việt ở mọi kích thước màn hình.
-- **Code & Technical Mono**: `JetBrains Mono` (biến thiên `400–600`, tự host) — dùng cho chỉ mục, nhãn công nghệ, nút GitHub và đường dẫn kho lưu trữ.
+Tự host hoàn toàn **14 tệp `.woff2` (phân mảnh `vietnamese` + `latin`)** ngay tại `public/fonts/` kèm `@font-face` inline và `<link rel="preload" as="font">` cho 3 tệp trọng yếu trong `index.html`, loại bỏ hoàn toàn kết nối ngoài `fonts.googleapis.com` / `fonts.gstatic.com` và chạy tương thích cả root Cloudflare Pages lẫn subpath GitHub Pages (`./fonts/*.woff2`):
+- **Display & Studio Neo Headings**: `Bricolage Grotesque` (biến thiên `400–700`, tự host) — dùng cho tiêu đề chính và đề mục lớn.
+- **UI & Body Sans**: `Plus Jakarta Sans` (`400–700` + italic `400–500`, tự host) — thân thiện với dấu Tiếng Việt trên cả Desktop và Mobile.
+- **Code & Technical Mono**: `Space Mono` (`400`, `700`, tự host) — dùng cho chỉ mục, nhãn điều hướng, chip kỹ năng và nút GitHub.
+- **Font khóa riêng cho Thẻ Pokémon (`PokemonProfileCard`)**: Giữ 4 tệp `Newsreader` (`400–700`) & `JetBrains Mono` (`400–600`) cô lập ngay trong `.pokemon-card-shell` để thẻ Hero không đổi bất kỳ chi tiết nào.
 
-## 3. Bảng Màu Kép & Dải Màu Google Signature Gradients
+## 3. Bảng Màu Kép Claude (Warm Alabaster / Obsidian) & Border Vuông `0px`
 
-Toàn bộ token màu được khai báo tập trung tại `:root`, `html[data-theme='light']` và `html[data-theme='dark']` trong `src/styles/tokens.css` (nhập từ `src/index.css` cùng `src/styles/base.css` và `src/styles/pokemon.css`) với chuyển màu mượt mà `280ms cubic-bezier(0.22, 1, 0.36, 1)`.
+Toàn bộ token màu, bán kính và font chữ được khai báo tập trung tại `:root`, `html[data-theme='light']` và `html[data-theme='dark']` trong `src/styles/tokens.css` (nhập từ `src/index.css` cùng `src/styles/base.css` và `src/styles/pokemon.css`) với chuyển màu mượt mà `280ms cubic-bezier(0.22, 1, 0.36, 1)`.
 
-### Dải Màu Chủ Đạo Google Signature
-- `--google-blue`: `#4285F4`
-- `--google-purple`: `#9B72CB`
-- `--google-coral`: `#D96570`
-- `--google-red`: `#EA4335`
-- `--google-yellow`: `#FBBC04`
-- `--google-green`: `#34A853`
-- Áp dụng **Google Aura Mesh Gradient** khu trú phía đầu trang (`position: absolute; height: 520px`, 2 quầng sáng trên `.google-aura-backdrop`), hiệu ứng lăng kính khi rê/chạm trên thẻ bài Hero (`PokemonProfileCard`) và vé 3D (`AboutFoilPass`), trong khi toàn bộ nút bấm chuyển sang **phong cách tối giản phẳng sắc nét** (viền mảnh `--btn-border-static` cùng bề mặt đặc sạch gọn) và thẻ nội dung (`.folio-card`, `.folio-chip`) giữ nền đặc, viền đơn sắc rõ ràng.
-- Toàn bộ hệ thống chữ viết (tên **Long Hoàng**, tiêu đề chính, tiêu đề thẻ dự án, mô tả, nhãn, liên kết và chữ trên nút `#1F1F1F` / `#E3E3E3`) chuyển hoàn toàn về **màu đơn sắc trung tính**, tuyệt đối không dùng chữ màu hoặc Text Gradient.
+### Hình khối & Chế độ Sáng (Claude Warm Alabaster)
+- `--radius-control: 0px`, `--radius-tag: 0px`, `--radius-card: 2px`, `--radius-inner: 2px` (thay toàn bộ nút, thanh chuyển tab, badge và chip từ viên thuốc sang góc vuông sắc cạnh).
+- `--bg-primary`: `#FAF9F5` · `--bg-surface`: `#FFFFFF` · `--bg-elevated`: `#F0EEE6`
+- `--heading-ink`: `#2C1D16` (nâu espresso đậm dùng riêng cho hệ tiêu đề & slogan Hero)
+- `--text-primary`: `#141413` · `--text-secondary`: `#52504A` · `--text-faint`: `#66645E` (đạt WCAG AA/AAA)
+- `--accent-primary`: `#B34E2B` (Terracotta clay, hover `#994022`, chữ nút `#FFFFFF`) · `--accent-secondary`: `#C15F3C`
 
-### Chế độ Sáng (Google Workspace / Material You)
-- `--bg-primary`: `#F8F9FA` kết hợp quầng Pastel nhẹ khu trú ở đầu trang
-- `--bg-surface`: `#FFFFFF` bề mặt đặc sắc nét kèm viền rõ và đổ bóng nhẹ
-- `--bg-elevated`: `#F0F4F9`
-- `--text-primary`: `#111111` (đen tuyền cho tiêu đề, tên, từ khóa)
-- `--text-secondary`: `#4B4E53` (xám trung tính cho nội dung)
-- `--text-faint`: `#575B62` (chú giải phụ, đạt WCAG AA)
-
-### Chế độ Tối (Google Gemini Dark)
-- `--bg-primary`: `#131314` kết hợp quầng sáng Google khu trú ở đầu trang
-- `--bg-surface`: `#1A1B1E` bề mặt đặc tách lớp sạch kèm viền mảnh
-- `--bg-elevated`: `#282A2C`
-- `--text-primary`: `#F5F5F7` (trắng ngà tinh khiết cho tiêu đề, tên, từ khóa)
-- `--text-secondary`: `#C4C7C5` (xám nhạt cho nội dung)
-- `--text-faint`: `#A6ACB2` (chú giải phụ, đạt WCAG AA)
+### Chế độ Tối (Claude Warm Obsidian)
+- `--bg-primary`: `#191817` · `--bg-surface`: `#21201E` · `--bg-elevated`: `#2B2926`
+- `--heading-ink`: `#F5E6D6` (ngà ấm dùng riêng cho hệ tiêu đề & slogan Hero)
+- `--text-primary`: `#EDEBE4` · `--text-secondary`: `#BDB9AE` · `--text-faint`: `#9E9A90` (đạt WCAG AA/AAA)
+- `--accent-primary`: `#D97757` (Terracotta ấm, hover `#E3896B`, chữ nút `#191817`) · `--accent-secondary`: `#D97757`
 
 ## 4. Chuyển Động & Kiểm Chứng
 
@@ -56,9 +44,8 @@ Toàn bộ token màu được khai báo tập trung tại `:root`, `html[data-t
 - **Bộ đếm mở pack toàn cầu trên Cloudflare KV (`functions/api/pack-stats.js`, `lib/cfHttp.js`, `src/hooks/useGlobalPackStats.ts`, `src/components/pokemon/PokemonPackUnboxer.tsx`)**: Endpoint edge `GET / POST /api/pack-stats` dùng chung helper CORS/JSON `lib/cfHttp.js` cùng `functions/api/spotify.js`, lưu tổng số pack, tổng số hit, thống kê từng hộp và kỷ lục lá bài giá trị cao nhất (`topPull`) trong Cloudflare KV (`PACK_STATS_KV`) kèm kiểm tra danh sách 14 hộp hợp lệ, CORS cho cả Cloudflare Pages & GitHub Pages, giới hạn tần suất theo IP (30 pack/phút) và cơ chế chống spoil (chỉ cập nhật kỷ lục mới sau khi mở xong pack; bấm vào kỷ lục mở ngay 3D Inspector).
 - Toàn bộ nút bấm tương tác (`.folio-btn-primary`, `.folio-btn-secondary`, `.folio-btn-compact`, `.folio-btn-icon`, `.google-btn-github`) chuyển sang **phong cách tối giản phẳng sắc nét** với bề mặt đặc sạch, viền tĩnh mảnh `--btn-border-static` và chuyển màu/nâng nhẹ `-1px` khi di chuột (loại bỏ `backdrop-filter: blur(14px)`, viền xoay `--btn-angle` và `.google-pill-aura`).
 - Bento Grid 6 dự án và thẻ nội dung (`.folio-card`, `.folio-chip`) dùng hiệu ứng nâng nhẹ CSS thuần (`hover:-translate-y-0.5`), viền đậm `--border-strong` và bóng đổ gọn không chồng `backdrop-filter` hay hiệu ứng 3D Tilt chuột / parallax cuộn; `SkillsMatrix.tsx` giữ bố cục thẻ lưới tĩnh (loại bỏ dải chạy chữ Marquee ngang).
-- Nền trang dùng **Google Aura Mesh** CSS thuần khu trú phần đầu trang (`position: absolute; height: 520px`, 2 quầng sáng trên `.google-aura-backdrop`), kết hợp hiệu ứng xuất hiện nhẹ khi vào khung nhìn và tự tắt khi `prefers-reduced-motion: reduce`.
-- Biểu tượng thương hiệu (`BrandLogo.tsx` & `public/favicon.svg`) thiết kế theo phong cách **Pixel Art Capybara Portrait Emblem** (`viewBox="0 0 16 16"`, `shapeRendering="crispEdges"`, `aria-label="Long Hoàng — Capybara Pixel Logo"`): chân dung chính diện chú Capybara ngồi gọn gàng (đầu bo tròn, tai nhỏ, mắt hiền, mũi chữ `T`, má hồng `#E58B7B`, ngực lông caramel và hai chân trước cùng quả quýt/cam nhỏ kèm lá xanh trên đỉnh đầu, dùng Selective Colored Outlines `#3B2417` / `#2C1B12`), tách biệt hoàn toàn với chú Capybara đi dạo ngang thân ở `FooterPet`. `BrandLogo` giữ tĩnh gọn (`26px` trong Navbar, bỏ hào quang blur thừa); `public/favicon.svg` đặt trên nền bo góc tối `#18181B` hiển thị sắc nét ở `16×16`. Thanh điều hướng `Navbar.tsx` hợp nhất thành **1 hàng sticky gọn** (`53px` Desktop/Tablet, `44.5px` Mobile): bên trái đặt logo + cụm chuyển tab `role="tablist"` (`Hồ sơ | Playground`), chính giữa hiển thị 7 mục điều hướng (`Giới thiệu`, `Về tôi`, `Kinh nghiệm`, `Dự án`, `Kỹ năng`, `Công nghệ`, `Liên hệ` — tự ẩn khi ở tab `Playground`), bên phải gồm nút đổi ngôn ngữ (`VI / EN` rút gọn `VI` ở mobile), nút đổi giao diện sáng/tối chỉ dùng icon và nút mở bảng chọn 2 cột `#mobile-nav-drawer` (chỉ hiển thị khi ở tab `Hồ sơ`).
-- **Thẻ Bài Pokémon TCG Silver EX 3D Nhẹ Hóa GPU (`src/components/pokemon/PokemonProfileCard.tsx`, `src/hooks/useCardTilt.ts`, `src/components/sections/Hero.tsx`, `src/styles/pokemon.css`)**: Giữ nguyên hoàn toàn diện mạo thẻ sưu tầm bạc kim loại chuẩn giải phẫu ở tỷ lệ `max-w-[350px]` (`.pokemon-stage-pill` với `BrandLogo` + `BASIC`, tên `Long Hoàng` kèm huy hiệu `EX`, `HP 2007` + `PrismTypeOrb`, khung ảnh `aspect-[4/3]` ưu tiên `fetchPriority="high" decoding="async"` kèm thanh `.pokemon-dex-ribbon`, vùng `5 DỰ ÁN NỔI BẬT` + tỷ lệ `5 / 6` với 2 `ColorlessEnergyOrb` và 5 chip `.pokemon-project-chip`, hàng `.weakness / resistance / retreat`, chân thẻ `Illus. Long Hoàng` / `001/006 ★ SAR`). Dùng chung vòng lặp `rAF` lerp trong `useCardTilt` (`variant: 'hero'`), giữ **nghiêng nhẹ `±6deg` thuần GPU compositor khi rê chuột trên PC (`event.pointerType === 'mouse'`)** kèm 1 lớp lóe sáng `.pokemon-card__glare` thuần `transform: translate3d(...)` + `opacity`, tự gỡ `data-tilting` về phẳng hoàn toàn lúc nghỉ (`transform: none`) để sắc nét tuyệt đối và không chạy hiệu ứng trên thiết bị cảm ứng / `prefers-reduced-motion: reduce`.
+- Nền trang dùng **Lưới Kiến Trúc Động (`src/components/layout/ArchitecturalGridBg.tsx`, `<canvas data-bg-grid="true">`)** phủ toàn khung nhìn ở lớp `z-0`: ma trận điểm `36px` dao động nhịp sóng sine/cosine chậm và sáng nhẹ chữ thập màu terracotta quanh trỏ chuột trên Desktop (`(hover: hover) and (pointer: fine)`), tự dừng vòng lặp `rAF` khi ẩn tab (`visibilitychange`) hoặc bật `prefers-reduced-motion: reduce`, kết hợp quầng sáng ấm khu trú phía đầu trang (`.google-aura-backdrop`).
+- **Bảo toàn nguyên vẹn Thẻ Bài Pokémon TCG Silver EX (`src/components/pokemon/PokemonProfileCard.tsx`, `src/styles/pokemon.css`)**: Giữ 0 dòng sửa đổi trong `PokemonProfileCard.tsx` và ghim cố định hệ token cũ (`Newsreader`, `JetBrains Mono`, viền bo `18px`, các orb năng lượng tròn, bảng màu xám bạc/đen `#111111` và `#F5F5F7`) ngay bên trong `.pokemon-card-shell` để không bị ảnh hưởng bởi đợt đổi font, màu Claude hay border vuông `0px` của phần UI xung quanh.
 - **Tối ưu Tương tác Cảm ứng & Thiết bị Di động (`src/components/pokemon/PokemonProfileCard.tsx`, `src/components/layout/Navbar.tsx`, `src/components/sections/ProjectsBento.tsx`, `tailwind.config.js`, `src/styles/`)**:
   - `.pokemon-card-stage` và `.pokemon-card-rotator` đặt `touch-action: pan-y`, `-webkit-user-select: none; user-select: none`, `-webkit-touch-callout: none` và bỏ qua toàn bộ vòng lặp `rAF` / hiệu ứng nghiêng đối với input cảm ứng (`event.pointerType !== 'mouse'`) để cuộn trang mượt tuyệt đối trên di động.
   - Loạt hiệu ứng tự chạy ngầm khi nghỉ (`pokemon-ambient-shimmer`, `float-gentle`, `pulse-ring` và quầng sáng `blur-2xl` sau thẻ Hero) đã được cắt bỏ hoàn toàn để giảm tải GPU/pin trên di động; thẻ chỉ kích hoạt hiệu ứng khi người dùng chủ động rê chuột hoặc chạm.

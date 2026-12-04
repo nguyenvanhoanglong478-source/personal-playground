@@ -29,10 +29,34 @@
 }
 
 .pokemon-card-shell {
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-sans: system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --bg-primary: #F8F9FA;
+  --text-primary: #111111;
+  --heading-ink: #111111;
+  --text-secondary: #4B4E53;
+  --text-faint: #575B62;
+  --border-subtle: rgba(68, 71, 70, 0.14);
+  font-family: var(--font-sans);
+  color: var(--text-primary);
   border-radius: 18px;
   border: 1px solid var(--poke-frame-border);
   background-image: var(--poke-frame-bg);
   box-shadow: var(--poke-frame-shadow);
+}
+
+html[data-theme='dark'] .pokemon-card-shell {
+  --bg-primary: #131314;
+  --text-primary: #F5F5F7;
+  --heading-ink: #F5F5F7;
+  --text-secondary: #C4C7C5;
+  --text-faint: #A6ACB2;
+  --border-subtle: rgba(227, 227, 227, 0.11);
+}
+
+.pokemon-card-shell h2 {
+  color: var(--text-primary);
 }
 
 .pokemon-card-inner {

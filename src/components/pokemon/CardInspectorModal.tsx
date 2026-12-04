@@ -188,7 +188,7 @@ export const CardInspectorModal: React.FC<CardInspectorModalProps> = ({
           <div className="flex flex-wrap items-center gap-1.5">
             <span
               data-tier={card.tier}
-              className="pk-tier-pill inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[10.5px] font-semibold"
+              className="pk-tier-pill inline-flex items-center gap-1 rounded-none border px-2.5 py-0.5 font-mono text-[10.5px] font-semibold"
             >
               {isHitTier(card.tier) && (
                 <Sparkles className="h-3 w-3" aria-hidden="true" />
@@ -196,19 +196,19 @@ export const CardInspectorModal: React.FC<CardInspectorModalProps> = ({
               <span>{TIER_LABELS[locale][card.tier]}</span>
             </span>
 
-            <span className="rounded-full border border-folio-border bg-folio-elevated px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-folio-muted">
+            <span className="rounded-none border border-folio-border bg-folio-elevated px-2.5 py-0.5 font-mono text-[10.5px] font-medium text-folio-muted">
               {FOIL_STYLE_LABELS[locale][foilStyle]}
             </span>
 
             {ownedCount > 0 && (
-              <span className="rounded-full border border-folio-border bg-folio-elevated px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-folio-muted">
+              <span className="rounded-none border border-folio-border bg-folio-elevated px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-folio-muted">
                 {t.ownedLabel(ownedCount)}
               </span>
             )}
           </div>
 
           <div>
-            <h3 className="font-serif text-2xl font-bold leading-tight text-folio-ink">
+            <h3 className="font-serif text-2xl font-bold leading-tight text-folio-heading">
               {card.name}
             </h3>
             <p className="mt-0.5 font-mono text-xs text-folio-muted">

@@ -468,7 +468,7 @@ export const PokemonPackUnboxer: React.FC<PokemonPackUnboxerProps> = ({
           <span
             aria-hidden="true"
             style={{ backgroundColor: activeBoxOption.accentColor }}
-            className="pointer-events-none absolute left-3 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full"
+            className="pointer-events-none absolute left-3 top-1/2 h-2 w-2 -translate-y-1/2 rounded-none"
           />
           <select
             aria-label={t.boxSelectAria}
@@ -476,7 +476,7 @@ export const PokemonPackUnboxer: React.FC<PokemonPackUnboxerProps> = ({
             onChange={(event) =>
               handleOpenNewBox(event.target.value as BoxThemeId)
             }
-            className="min-h-[36px] w-full cursor-pointer truncate rounded-full border border-folio-border bg-folio-surface pl-7 pr-3 font-mono text-[11px] font-medium text-folio-ink transition-colors hover:border-folio-strong focus:border-folio-strong focus:outline-none"
+            className="min-h-[36px] w-full cursor-pointer truncate rounded-none border border-folio-border bg-folio-surface pl-7 pr-3 font-mono text-[11px] font-medium text-folio-ink transition-colors hover:border-folio-strong focus:border-folio-strong focus:outline-none"
           >
             {BOOSTER_BOX_OPTIONS.map((opt) => (
               <option key={opt.id} value={opt.id}>
@@ -488,7 +488,7 @@ export const PokemonPackUnboxer: React.FC<PokemonPackUnboxerProps> = ({
 
         <span
           title={catalog ? t.catalogCount(activePoolSize) : undefined}
-          className="inline-flex min-h-[36px] shrink-0 items-center rounded-full border border-folio-border bg-folio-surface px-2.5 font-mono text-[10.5px] font-semibold tabular-nums text-folio-ink"
+          className="inline-flex min-h-[36px] shrink-0 items-center rounded-none border border-folio-border bg-folio-surface px-2.5 font-mono text-[10.5px] font-semibold tabular-nums text-folio-ink"
         >
           {t.packsLeft(boxState.packsRemaining)}
         </span>
@@ -499,7 +499,7 @@ export const PokemonPackUnboxer: React.FC<PokemonPackUnboxerProps> = ({
           aria-pressed={boxState.soundEnabled}
           aria-label={boxState.soundEnabled ? t.soundOnAria : t.soundOffAria}
           title={boxState.soundEnabled ? t.soundOnAria : t.soundOffAria}
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-folio-border bg-folio-surface text-folio-muted transition-colors duration-150 hover:border-folio-strong hover:text-folio-ink"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-none border border-folio-border bg-folio-surface text-folio-muted transition-colors duration-150 hover:border-folio-strong hover:text-folio-ink"
         >
           {boxState.soundEnabled ? (
             <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -594,7 +594,7 @@ export const PokemonPackUnboxer: React.FC<PokemonPackUnboxerProps> = ({
                   </>
                 ) : (
                   <div className="flex w-full items-center gap-2">
-                    <div className="flex min-h-[40px] flex-1 items-center justify-center rounded-full border border-folio-border bg-folio-surface px-3 font-mono text-[11px] font-medium text-folio-muted">
+                    <div className="flex min-h-[40px] flex-1 items-center justify-center rounded-none border border-folio-border bg-folio-surface px-3 font-mono text-[11px] font-medium text-folio-muted">
                       {phase === 'ripping'
                         ? t.rippingLabel
                         : t.drawingLabel(activePackSize)}
@@ -659,14 +659,14 @@ export const PokemonPackUnboxer: React.FC<PokemonPackUnboxerProps> = ({
       ) : phase === 'revealing' && activeCard ? (
         <div className="flex w-full max-w-[400px] flex-col items-center gap-3 py-1">
           <div className="flex w-full items-center justify-between gap-2 font-mono text-[11px]">
-            <span className="rounded-full border border-folio-border bg-folio-surface px-2.5 py-0.5 font-semibold tabular-nums text-folio-ink">
+            <span className="rounded-none border border-folio-border bg-folio-surface px-2.5 py-0.5 font-semibold tabular-nums text-folio-ink">
               {t.cardCounter(revealIndex + 1, activePackSize)}
             </span>
 
             {isCardFlipped ? (
               <span
                 data-tier={activeCard.tier}
-                className="pk-tier-pill inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold"
+                className="pk-tier-pill inline-flex items-center gap-1 rounded-none border px-2.5 py-0.5 text-[10px] font-semibold"
               >
                 {isHitTier(activeCard.tier) && (
                   <Sparkles className="h-2.5 w-2.5" aria-hidden="true" />
@@ -674,7 +674,7 @@ export const PokemonPackUnboxer: React.FC<PokemonPackUnboxerProps> = ({
                 <span>{TIER_LABELS[locale][activeCard.tier]}</span>
               </span>
             ) : (
-              <span className="rounded-full border border-folio-border bg-folio-surface px-2.5 py-0.5 text-[10px] font-medium text-folio-muted">
+              <span className="rounded-none border border-folio-border bg-folio-surface px-2.5 py-0.5 text-[10px] font-medium text-folio-muted">
                 {t.tapToFlip}
               </span>
             )}
@@ -903,10 +903,10 @@ export const PokemonPackUnboxer: React.FC<PokemonPackUnboxerProps> = ({
               {t.summaryTitle(openedPackNumber)}
             </span>
             <div className="flex shrink-0 items-center gap-1">
-              <span className="rounded-full border border-folio-border bg-folio-surface px-2.5 py-0.5 text-[10px] font-semibold tabular-nums text-folio-ink">
+              <span className="rounded-none border border-folio-border bg-folio-surface px-2.5 py-0.5 text-[10px] font-semibold tabular-nums text-folio-ink">
                 {formatCardPrice(packTotalValue)}
               </span>
-              <span className="rounded-full border border-folio-border bg-folio-surface px-2.5 py-0.5 text-[10px] font-semibold text-folio-muted">
+              <span className="rounded-none border border-folio-border bg-folio-surface px-2.5 py-0.5 text-[10px] font-semibold text-folio-muted">
                 {t.hitsLabel(packHitsCount)}
               </span>
             </div>
@@ -1023,12 +1023,12 @@ export const PokemonPackUnboxer: React.FC<PokemonPackUnboxerProps> = ({
       {globalStats.configured && (
         <div
           data-global-pack-stats="true"
-          className="flex w-full max-w-[420px] items-center justify-between gap-2 rounded-full border border-folio-border bg-folio-surface/90 px-3 py-1.5 font-mono text-[10.5px] text-folio-muted"
+          className="flex w-full max-w-[420px] items-center justify-between gap-2 rounded-none border border-folio-border bg-folio-surface/90 px-3 py-1.5 font-mono text-[10.5px] text-folio-muted"
         >
           <span className="inline-flex shrink-0 items-center gap-1.5 tabular-nums text-folio-ink">
             <span
               aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-emerald-500"
+              className="h-1.5 w-1.5 rounded-none bg-emerald-500"
             />
             <Globe className="h-3 w-3 text-folio-muted" aria-hidden="true" />
             <span>{t.globalPacks(globalStats.totalPacks)}</span>

@@ -225,7 +225,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
             </div>
 
             <div className="mt-3">
-              <h3 className="font-serif text-xl font-bold leading-snug text-folio-ink sm:text-2xl">
+              <h3 className="font-serif text-xl font-bold leading-snug text-folio-heading sm:text-2xl">
                 {project.title}
               </h3>
               <p className="mt-0.5 font-serif text-[13px] italic text-folio-muted lg:min-h-[2.25rem]">
@@ -238,7 +238,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
               onClick={onInspectPreview}
               aria-label={zoomAria}
               data-project-preview-btn={project.id}
-              className="group/img relative my-3.5 block aspect-[16/10] w-full overflow-hidden rounded-[10px] border border-folio-border bg-folio-bg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-folio-ink"
+              className="group/img relative my-3.5 block aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-card)] border border-folio-border bg-folio-bg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-folio-accent"
             >
               <img
                 src={project.previewImage}
@@ -251,7 +251,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white opacity-85 backdrop-blur-sm transition-all duration-200 group-hover/img:scale-105 group-hover/img:opacity-100"
+                className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex h-8 w-8 items-center justify-center rounded-none border border-white/25 bg-black/70 text-white opacity-85 backdrop-blur-sm transition-all duration-200 group-hover/img:scale-105 group-hover/img:opacity-100"
               >
                 <ZoomIn className="h-3.5 w-3.5" />
               </span>

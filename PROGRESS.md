@@ -812,6 +812,22 @@ Cập nhật lần cuối: 2026-11-14
   - `TS_CSS_COMMENTS=0`, `UNUSED_PK_CLASSES=[]`, `DOT_GLITTER_BLOCKS=0`, `cmd /c "npm run verify"` thoát `0` (`dist/assets/index-*.js 127.23 kB`, `WorkspacePage-*.js 138.26 kB`, `PokemonPackUnboxer-*.js 65.63 kB`).
   - Playwright dưới CSP nghiêm ngặt trên `1440px`, `1024px`, `820px`, `375px` (Sáng & Tối): tab `Hồ sơ` sạch `#packs` (`01..07`, 7 link Navbar `leftGap = rightGap = 65px` ở `1440px` và `125px` ở `1024px`), bấm `Playground` đổi URL `?tab=playground` và hiển thị đủ `01 / PLAYGROUND` + `02 / GÓC MỞ THẺ POKÉMON` (`centerDeltaPx = 0`), mở gói + Bộ sưu tập `pack_group` + Phóng to thẻ + đóng bằng `X` trả cuộn sạch sẽ (`bodyOverflow: ''`), cả `?tab=playground` và `?tab=workspace` mở đúng tab `Playground`, `0` lỗi console/page/CSP và `0` tràn ngang.
 
+## 57. Tái Thiết Kế Giao Diện Theo Cấu Hình Đã Duyệt (Mẫu Font 4, Border Vuông `0px`, Tone Claude, Lưới Kiến Trúc, Giữ Nguyên Thẻ Pokémon)
+
+- **1. Font Mẫu 4 tự host (`public/fonts/`, `index.html`, `public/sw.js`)**:
+  - Tải và nhúng trực tiếp 10 tệp `.woff2` (`207.2 KB`, đủ `vietnamese` + `latin`) cho **`Bricolage Grotesque`** (`400–700`), **`Plus Jakarta Sans`** (`400–700` + italic `400–500`) và **`Space Mono`** (`400`, `700`); gỡ bỏ `be-vietnam-pro-*.woff2` và `newsreader-italic-*.woff2` thừa, giữ 4 tệp `Newsreader` & `JetBrains Mono` cho riêng thẻ Pokémon và nâng cấp Service Worker lên `longhoang-static-v2`.
+- **2. Border vuông `0px` & Tone màu Claude (`src/styles/tokens.css`, `base.css`, `tailwind.config.js`, các section UI)**:
+  - Đổi `--radius-control` / `--radius-tag` / nút bấm / thanh chuyển tab / điều hướng / nhãn trạng thái / bộ đếm / nút lọc Bộ sưu tập sang vuông góc **`0px`** (`rounded-none`), thẻ nội dung dùng `2px`.
+  - Áp dụng bảng màu Claude kép: Light (`#FAF9F5` nền, `#FFFFFF` thẻ, `#F0EEE6` lớp nổi, `#2C1D16` tiêu đề Nâu Espresso, `#B34E2B` terracotta nhấn chính) và Dark (`#191817` nền, `#21201E` thẻ, `#2B2926` lớp nổi, `#F5E6D6` tiêu đề Ngà ấm, `#D97757` terracotta nhấn chính).
+- **3. Nền động Lưới Kiến Trúc (`src/components/layout/ArchitecturalGridBg.tsx`, `src/App.tsx`)**:
+  - Thêm `<canvas data-bg-grid="true">` toàn khung nhìn vẽ ma trận điểm `36px` dao động sóng chậm cùng chữ thập terracotta theo con trỏ chuột Desktop, tự tạm dừng khi ẩn tab và tôn trọng `prefers-reduced-motion`.
+- **4. Bảo toàn 100% Thẻ Pokémon (`src/components/pokemon/PokemonProfileCard.tsx`, `src/styles/pokemon.css`)**:
+  - `git diff PokemonProfileCard.tsx` rỗng `0` dòng; ghim cố định font `Newsreader` + `JetBrains Mono`, bảng màu xám bạc và bo góc `18px` / orb tròn ngay trong `.pokemon-card-shell`.
+- **Kiểm chứng**:
+  - `COMMENT_HITS: []`, `cmd /c "npm run verify"` thoát `0` (`index-*.js 129.35 kB`, `index-*.css 74.28 kB`), `0` rò rỉ Google Fonts/email trong `dist/`.
+  - Playwright dưới CSP nghiêm ngặt (`1440px` Sáng & Tối, `1024px`, `820px`, `375px`, `/personal-playground/`, tab `Playground`): cả 5 họ font load cục bộ sạch lỗi, mọi nút/tab/badge `borderRadius === '0px'`, `.pokemon-card-shell` giữ nguyên `18px` + `Newsreader` + `JetBrains Mono` + orb `9999px`, `ArchitecturalGridBg` chạy chuẩn, Navbar giữ `32px` ở `1440px` và `100px` ở `1024px`, `0` tràn ngang và `0` lỗi console/page/CSP.
+
+
 
 
 

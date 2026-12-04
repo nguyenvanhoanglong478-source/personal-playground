@@ -92,7 +92,7 @@ export const BuiltWithDiagram: React.FC<BuiltWithDiagramProps> = ({
                     <span className="font-mono text-[10px] font-bold text-folio-ink">
                       {node.step}
                     </span>
-                    <h3 className="mt-1 font-serif text-base font-bold text-folio-ink">
+                    <h3 className="mt-1 font-serif text-base font-bold text-folio-heading">
                       {node.title}
                     </h3>
                     <p className="mt-0.5 text-xs text-folio-muted">{node.sub}</p>

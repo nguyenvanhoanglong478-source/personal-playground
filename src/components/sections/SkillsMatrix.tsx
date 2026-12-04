@@ -69,7 +69,7 @@ export const SkillsMatrix: React.FC<SkillsMatrixProps> = ({ locale }) => {
                 <div className="flex items-center justify-between border-b border-folio-border pb-2.5 lg:col-span-3 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-4">
                   <div className="flex items-center gap-2">
                     {getCategoryIcon(group.id)}
-                    <h3 className="font-serif text-lg font-bold text-folio-ink">
+                    <h3 className="font-serif text-lg font-bold text-folio-heading">
                       {t.categories[group.id]}
                     </h3>
                   </div>

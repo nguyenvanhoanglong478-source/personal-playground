@@ -7,6 +7,7 @@ import { registerServiceWorker } from './utils/pwa';
 import { runViewTransition } from './utils/viewTransition';
 import { AppTab, Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
+import { ArchitecturalGridBg } from './components/layout/ArchitecturalGridBg';
 import { Hero } from './components/sections/Hero';
 import { About } from './components/sections/About';
 import { Experience } from './components/sections/Experience';
@@ -100,7 +101,7 @@ export function App() {
     if (metaThemeColor) {
       metaThemeColor.setAttribute(
         'content',
-        theme === 'dark' ? '#131314' : '#F8F9FA'
+        theme === 'dark' ? '#191817' : '#FAF9F5'
       );
     }
     try {
@@ -243,8 +244,9 @@ export function App() {
   }, [shouldReduceMotion, theme]);
 
   return (
-    <div className="relative min-h-screen bg-folio-bg text-folio-ink selection:bg-folio-gblue selection:text-white">
+    <div className="relative min-h-screen bg-folio-bg text-folio-ink selection:bg-folio-accent selection:text-[var(--accent-primary-contrast)]">
       <div className="google-aura-backdrop" aria-hidden="true" />
+      <ArchitecturalGridBg theme={theme} reducedMotion={shouldReduceMotion} />
 
       <a
         href="#main-content"

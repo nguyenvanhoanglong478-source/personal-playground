@@ -72,9 +72,9 @@ export const Experience: React.FC<ExperienceProps> = ({ locale }) => {
                 >
                   <span
                     aria-hidden="true"
-                    className="editorial-spine-dot absolute -left-[26px] top-6 flex h-3 w-3 items-center justify-center rounded-full border border-folio-strong bg-folio-bg group-hover:scale-125 group-hover:border-folio-ink sm:-left-[34px]"
+                    className="editorial-spine-dot absolute -left-[26px] top-6 flex h-3 w-3 items-center justify-center rounded-none border border-folio-strong bg-folio-bg group-hover:scale-125 group-hover:border-folio-accent sm:-left-[34px]"
                   >
-                    <span className="h-1 w-1 rounded-full bg-folio-ink" />
+                    <span className="h-1.5 w-1.5 rounded-none bg-folio-accent" />
                   </span>
 
                   <div className="folio-card google-gradient-hover-border flex flex-col justify-between">
@@ -89,7 +89,7 @@ export const Experience: React.FC<ExperienceProps> = ({ locale }) => {
                         </span>
                       </div>
 
-                      <h3 className="mt-3 font-serif text-lg font-bold leading-snug text-folio-ink sm:text-xl">
+                      <h3 className="mt-3 font-serif text-lg font-bold leading-snug text-folio-heading sm:text-xl">
                         {exp.title[locale]}
                       </h3>
 

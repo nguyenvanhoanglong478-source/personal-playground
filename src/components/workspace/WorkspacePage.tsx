@@ -221,7 +221,7 @@ const WorkspacePage: React.FC<WorkspacePageProps> = ({ locale }) => {
             </div>
 
           <div className="flex flex-wrap items-center gap-2 lg:col-span-5 lg:justify-end">
-            <div className="inline-flex min-h-[36px] items-center gap-2 rounded-full border border-folio-border bg-folio-surface px-3 py-1 font-mono text-[11.5px] font-semibold text-folio-ink shadow-soft">
+            <div className="inline-flex min-h-[36px] items-center gap-2 rounded-none border border-folio-border bg-folio-surface px-3 py-1 font-mono text-[11.5px] font-semibold text-folio-ink shadow-soft">
               <Clock className="h-3.5 w-3.5 text-folio-ink" aria-hidden="true" />
               <span className="tabular-nums">{vnClock.formattedTime}</span>
               <span className="text-folio-faint">{t.gmtSuffix}</span>
@@ -231,14 +231,14 @@ const WorkspacePage: React.FC<WorkspacePageProps> = ({ locale }) => {
               type="button"
               onClick={handleToggleLamp}
               aria-pressed={lampOn}
-              className={`inline-flex min-h-[36px] items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11.5px] font-semibold transition-colors duration-150 active:scale-[0.98] ${
+              className={`inline-flex min-h-[36px] items-center gap-2 rounded-none border px-3 py-1 font-mono text-[11.5px] font-semibold transition-colors duration-150 active:scale-[0.98] ${
                 lampOn
-                  ? 'border-folio-strong bg-folio-surface text-folio-ink shadow-soft'
+                  ? 'border-folio-strong bg-folio-surface text-folio-heading shadow-soft'
                   : 'border-folio-border bg-folio-elevated text-folio-muted hover:border-folio-strong hover:text-folio-ink'
               }`}
             >
               <span
-                className={`h-2 w-2 rounded-full ${
+                className={`h-2 w-2 rounded-none ${
                   lampOn ? 'bg-folio-gyellow' : 'bg-folio-faint/40'
                 }`}
                 aria-hidden="true"
@@ -263,9 +263,9 @@ const WorkspacePage: React.FC<WorkspacePageProps> = ({ locale }) => {
             type="button"
             onClick={() => handleSelectTimeMode('auto')}
             aria-pressed={timeOverride === 'auto'}
-            className={`min-h-[34px] rounded-full border px-3 py-1 font-mono text-[11.5px] transition-colors duration-150 active:scale-[0.98] ${
+            className={`min-h-[34px] rounded-none border px-3 py-1 font-mono text-[11.5px] transition-colors duration-150 active:scale-[0.98] ${
               timeOverride === 'auto'
-                ? 'border-folio-strong bg-folio-surface font-semibold text-folio-ink shadow-soft'
+                ? 'border-folio-strong bg-folio-surface font-semibold text-folio-heading shadow-soft'
                 : 'border-folio-border bg-folio-elevated text-folio-muted hover:border-folio-strong hover:text-folio-ink'
             }`}
           >
@@ -280,9 +280,9 @@ const WorkspacePage: React.FC<WorkspacePageProps> = ({ locale }) => {
                 type="button"
                 onClick={() => handleSelectTimeMode(stateId)}
                 aria-pressed={isActive}
-                className={`min-h-[34px] rounded-full border px-3 py-1 font-mono text-[11.5px] transition-colors duration-150 active:scale-[0.98] ${
+                className={`min-h-[34px] rounded-none border px-3 py-1 font-mono text-[11.5px] transition-colors duration-150 active:scale-[0.98] ${
                   isActive
-                    ? 'border-folio-strong bg-folio-surface font-semibold text-folio-ink shadow-soft'
+                    ? 'border-folio-strong bg-folio-surface font-semibold text-folio-heading shadow-soft'
                     : 'border-folio-border bg-folio-elevated text-folio-muted hover:border-folio-strong hover:text-folio-ink'
                 }`}
               >
@@ -349,8 +349,8 @@ const WorkspacePage: React.FC<WorkspacePageProps> = ({ locale }) => {
                 </div>
 
                 {isMusicActive && (
-                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-folio-border bg-folio-elevated px-2 py-0.5 font-mono text-[10.5px] font-semibold text-folio-ink">
-                    <span className="inline-flex h-2 w-2 rounded-full bg-folio-ggreen" aria-hidden="true" />
+                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-none border border-folio-border bg-folio-elevated px-2 py-0.5 font-mono text-[10.5px] font-semibold text-folio-ink">
+                    <span className="inline-flex h-2 w-2 rounded-none bg-folio-ggreen" aria-hidden="true" />
                     <span>
                       {track?.isDemo ? t.spotifyDemoBadge : t.spotifyLiveBadge}
                     </span>
@@ -358,9 +358,9 @@ const WorkspacePage: React.FC<WorkspacePageProps> = ({ locale }) => {
                 )}
 
                 {isTrackPaused && (
-                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-folio-gyellow/40 bg-folio-elevated px-2 py-0.5 font-mono text-[10.5px] font-semibold text-folio-ink">
+                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-none border border-folio-gyellow/40 bg-folio-elevated px-2 py-0.5 font-mono text-[10.5px] font-semibold text-folio-ink">
                     <span
-                      className="h-2 w-2 rounded-full bg-folio-gyellow"
+                      className="h-2 w-2 rounded-none bg-folio-gyellow"
                       aria-hidden="true"
                     />
                     <span>{pausedBadgeLabel}</span>
@@ -448,10 +448,10 @@ const WorkspacePage: React.FC<WorkspacePageProps> = ({ locale }) => {
 
               {track && (
                 <div className="space-y-1">
-                  <div className="h-1.5 w-full overflow-hidden rounded-full border border-folio-border bg-folio-elevated">
+                  <div className="h-1.5 w-full overflow-hidden rounded-none border border-folio-border bg-folio-elevated">
                     <div
                       style={{ width: `${progressPercent}%` }}
-                      className={`h-full rounded-full ${
+                      className={`h-full rounded-none ${
                         isMusicActive
                           ? 'bg-folio-ggreen transition-[width] duration-500 ease-linear'
                           : 'bg-folio-faint/55'

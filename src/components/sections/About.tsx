@@ -52,7 +52,7 @@ export const About: React.FC<AboutProps> = ({ locale }) => {
                 idx === 0 ? (
                   <p
                     key={idx}
-                    className="font-serif text-lg leading-relaxed text-folio-ink sm:text-[1.15rem]"
+                    className="font-serif text-lg leading-relaxed text-folio-heading sm:text-[1.15rem]"
                   >
                     {paragraph}
                   </p>
@@ -88,7 +88,7 @@ export const About: React.FC<AboutProps> = ({ locale }) => {
                       {item.index}
                     </span>
                   </div>
-                  <h3 className="font-serif text-[0.95rem] font-bold leading-snug text-folio-ink sm:text-base">
+                  <h3 className="font-serif text-[0.95rem] font-bold leading-snug text-folio-heading sm:text-base">
                     {item.title[locale]}
                   </h3>
                   <p className="text-xs leading-relaxed text-folio-muted sm:text-[13px]">

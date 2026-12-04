@@ -13,6 +13,7 @@ export default {
           surface: 'var(--bg-surface)',
           elevated: 'var(--bg-elevated)',
           ink: 'var(--text-primary)',
+          heading: 'var(--heading-ink)',
           muted: 'var(--text-secondary)',
           faint: 'var(--text-faint)',
           accent: 'var(--accent-primary)',

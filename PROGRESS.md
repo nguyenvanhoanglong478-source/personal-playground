@@ -827,6 +827,20 @@ Cập nhật lần cuối: 2026-11-14
   - `COMMENT_HITS: []`, `cmd /c "npm run verify"` thoát `0` (`index-*.js 129.35 kB`, `index-*.css 74.28 kB`), `0` rò rỉ Google Fonts/email trong `dist/`.
   - Playwright dưới CSP nghiêm ngặt (`1440px` Sáng & Tối, `1024px`, `820px`, `375px`, `/personal-playground/`, tab `Playground`): cả 5 họ font load cục bộ sạch lỗi, mọi nút/tab/badge `borderRadius === '0px'`, `.pokemon-card-shell` giữ nguyên `18px` + `Newsreader` + `JetBrains Mono` + orb `9999px`, `ArchitecturalGridBg` chạy chuẩn, Navbar giữ `32px` ở `1440px` và `100px` ở `1024px`, `0` tràn ngang và `0` lỗi console/page/CSP.
 
+## 58. Thay Thế Dự Án `AgentMesh` Bằng `Pitchside` (`World-Cup-2026`)
+
+- **Ảnh xem trước dự án (`public/projects/`)**:
+  - Xóa `public/projects/agent-mesh.webp` và thay bằng `public/projects/world-cup-2026.webp` (`1200×750`, `63.7 KB`) chụp trực tiếp từ bản web live `https://nguyenvanhoanglong478-source.github.io/World-Cup-2026/`.
+- **Cập nhật dữ liệu dự án, kỹ năng & kinh nghiệm (`src/data/projects.ts`, `src/data/skills.ts`, `src/data/experience.ts`)**:
+  - Đổi mục `06` trong `src/data/projects.ts` từ `'agent-mesh'` sang `'world-cup-2026'` (**Pitchside** — trung tâm lịch đấu, tỷ số trực tiếp và bảng xếp hạng cho 6 giải bóng đá hàng đầu qua ESPN Football API, với giao diện HTML/CSS/JS thuần, sơ đồ đội hình SVG, đổi múi giờ, 3 ngôn ngữ và Sáng/Tối).
+  - Loại bỏ toàn bộ nhãn `AgentMesh` trong `src/data/skills.ts`, gắn `'Pitchside'` đúng các kỹ năng thực tế của repo (`Web`, `GitHub Pages`, `UI/UX`, `Light & Dark UI`, `Responsive`, `HTML`, `CSS`, `JavaScript`, `Git`, `GitHub`) và chỉnh lại mô tả `Canvas`.
+  - Cập nhật `src/data/experience.ts` bỏ nhắc tới `AgentMesh` ở mục `Android & PWA Offline` và `Back-end, Proxy AI & Kiểm thử`, bổ sung phần đồng bộ `ESPN API` có fallback cho `Pitchside`.
+  - Giữ nguyên hoàn toàn `PokemonProfileCard.tsx` (`0` dòng thay đổi).
+- **Kiểm chứng**:
+  - `AGENT_MESH_HITS: []`, `COMMENT_HITS: []`, `cmd /c "npm run verify"` thoát `0` (`dist/assets/index-bpGp5pP0.js 129.61 kB`, `dist/assets/index-BUnH1ush.css 74.28 kB`).
+  - Playwright trên `dist/` (`1440px`, `820px`, `375px`): `#project-world-cup-2026` hiển thị `world-cup-2026.webp` (`1200×750`), hộp thoại phóng to `06 / 06 · Pitchside` đóng bằng `Escape` trả cuộn sạch, chuyển `EN` không còn chuỗi `AgentMesh`, `0` lỗi console/page/CSP và `0` tràn ngang.
+
+
 
 
 

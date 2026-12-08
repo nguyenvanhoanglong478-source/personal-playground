@@ -86,11 +86,11 @@ export const EXPERIENCE_DATA: ExperienceEntry[] = [
     highlights: {
       vi: [
         'Phát triển ứng dụng Android SnapTask bằng Kotlin để chụp nhanh ảnh và lưu ngay thành việc cần làm.',
-        'Đưa Service Worker vào game shipper và AgentMesh để cài lên màn hình chính điện thoại và dùng ổn ngay cả khi mất mạng.',
+        'Đưa Service Worker vào game shipper để cài lên màn hình chính điện thoại và chơi mượt ngay cả khi mất mạng.',
       ],
       en: [
         'Built SnapTask in Kotlin so you can snap a quick photo and turn it straight into a to-do item on Android.',
-        'Added Service Workers to the shipper game and AgentMesh so both install on a home screen and work reliably offline.',
+        'Added a Service Worker to the shipper game so it installs on a home screen and plays smoothly offline.',
       ],
     },
     tools: ['Android', 'Kotlin', 'PWA', 'Service Worker', 'Web App Manifest', 'Responsive UI'],
@@ -113,11 +113,11 @@ export const EXPERIENCE_DATA: ExperienceEntry[] = [
     highlights: {
       vi: [
         'Viết Cloudflare Worker cùng Durable Objects làm proxy gọi Gemini API cho Marginal, và dựng server Socket.IO trên Render cho phòng đấu trắc nghiệm.',
-        'Viết kịch bản Playwright để kiểm tra tự động các luồng bấm phức tạp và dữ liệu lưu trên game shipper lẫn AgentMesh.',
+        'Viết kịch bản Playwright kiểm tra tự động các luồng bấm và dữ liệu lưu cho game shipper, đồng thời xử lý đồng bộ ESPN API có fallback cho Pitchside.',
       ],
       en: [
         'Wrote a Cloudflare Worker with Durable Objects to proxy Gemini API calls for Marginal, plus a Node.js and Socket.IO room server for Team Quiz Battle.',
-        'Wrote Playwright test flows to catch UI and save-state bugs across the shipper game and AgentMesh before deploying.',
+        'Wrote Playwright flows to verify UI paths and saved state in the shipper game, and built resilient ESPN API syncing with host fallback for Pitchside.',
       ],
     },
     tools: [

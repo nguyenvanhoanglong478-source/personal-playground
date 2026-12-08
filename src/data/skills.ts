@@ -21,7 +21,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       {
         id: 'web',
         label: { vi: 'Web', en: 'Web' },
-        projects: ['Một ngày làm shipper', 'Marginal', 'Team Quiz Battle', 'TMS Mini v2.0', 'AgentMesh'],
+        projects: ['Một ngày làm shipper', 'Marginal', 'Team Quiz Battle', 'TMS Mini v2.0', 'Pitchside'],
         evidence: {
           vi: 'Chạy thẳng trên trình duyệt máy tính và điện thoại, không cần cài rườm rà.',
           en: 'Runs directly in desktop and mobile browsers with zero install friction.',
@@ -30,7 +30,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       {
         id: 'pwa-offline',
         label: { vi: 'PWA Offline', en: 'PWA Offline' },
-        projects: ['Một ngày làm shipper', 'AgentMesh'],
+        projects: ['Một ngày làm shipper'],
         evidence: {
           vi: 'Cài lên màn hình chính điện thoại và mở chơi bình thường khi mất mạng.',
           en: 'Installs onto home screens and keeps working cleanly when offline.',
@@ -57,7 +57,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       {
         id: 'github-pages',
         label: { vi: 'GitHub Pages', en: 'GitHub Pages' },
-        projects: ['Một ngày làm shipper', 'Marginal', 'TMS Mini v2.0', 'AgentMesh'],
+        projects: ['Một ngày làm shipper', 'Marginal', 'TMS Mini v2.0', 'Pitchside'],
         evidence: {
           vi: 'Đưa nhanh các bản web app tĩnh lên mạng từ kho mã nguồn.',
           en: 'Ships static web builds live straight from project repositories.',
@@ -80,7 +80,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       {
         id: 'ui-ux',
         label: { vi: 'UI/UX', en: 'UI/UX' },
-        projects: ['Một ngày làm shipper', 'Marginal', 'Team Quiz Battle', 'SnapTask Android', 'TMS Mini v2.0', 'AgentMesh'],
+        projects: ['Một ngày làm shipper', 'Marginal', 'Team Quiz Battle', 'SnapTask Android', 'TMS Mini v2.0', 'Pitchside'],
         evidence: {
           vi: 'Tự lên luồng bấm, chọn cỡ chữ và chia bố cục từ ý tưởng ban đầu tới bản chạy.',
           en: 'Shaped user flows, type sizing, and layouts from first sketch to shipped app.',
@@ -107,7 +107,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       {
         id: 'light-dark-ui',
         label: { vi: 'Giao diện sáng và tối', en: 'Light & Dark UI' },
-        projects: ['SnapTask Android', 'Marginal'],
+        projects: ['SnapTask Android', 'Marginal', 'Pitchside'],
         evidence: {
           vi: 'Chỉnh kỹ màu chữ và nền trên cả hai chế độ sáng và tối.',
           en: 'Tuned text and surface clarity across both light and dark themes.',
@@ -116,7 +116,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       {
         id: 'responsive',
         label: { vi: 'Responsive', en: 'Responsive' },
-        projects: ['Một ngày làm shipper', 'Marginal', 'Team Quiz Battle', 'TMS Mini v2.0', 'AgentMesh'],
+        projects: ['Một ngày làm shipper', 'Marginal', 'Team Quiz Battle', 'TMS Mini v2.0', 'Pitchside'],
         evidence: {
           vi: 'Xếp gọn bố cục một cột, nút bấm vừa ngón tay trên màn hình điện thoại nhỏ.',
           en: 'Tuned single-column layouts and thumb-friendly controls on small screens.',
@@ -130,7 +130,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       {
         id: 'html',
         label: { vi: 'HTML', en: 'HTML' },
-        projects: ['Một ngày làm shipper', 'Team Quiz Battle', 'TMS Mini v2.0', 'AgentMesh'],
+        projects: ['Một ngày làm shipper', 'Team Quiz Battle', 'TMS Mini v2.0', 'Pitchside'],
         evidence: {
           vi: 'Dựng khung giao diện rõ ràng cho game trình duyệt và bảng điều phối xe.',
           en: 'Clean page structure for browser games and dispatch dashboards.',
@@ -139,7 +139,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       {
         id: 'css',
         label: { vi: 'CSS', en: 'CSS' },
-        projects: ['Một ngày làm shipper', 'Team Quiz Battle', 'TMS Mini v2.0', 'AgentMesh'],
+        projects: ['Một ngày làm shipper', 'Team Quiz Battle', 'TMS Mini v2.0', 'Pitchside'],
         evidence: {
           vi: 'Chia lưới responsive, biến màu sáng tối và hiệu ứng bấm phản hồi mượt.',
           en: 'Theme variables, responsive grids, and snappy interactive states.',
@@ -148,7 +148,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       {
         id: 'javascript',
         label: { vi: 'JavaScript', en: 'JavaScript' },
-        projects: ['Một ngày làm shipper', 'Team Quiz Battle', 'TMS Mini v2.0', 'AgentMesh'],
+        projects: ['Một ngày làm shipper', 'Team Quiz Battle', 'TMS Mini v2.0', 'Pitchside'],
         evidence: {
           vi: 'Code vòng lặp game, đồng bộ trạng thái phòng chơi và lưu dữ liệu trên máy.',
           en: 'Runs game loops, real-time room state, and local storage persistence.',
@@ -193,10 +193,10 @@ export const SKILL_GROUPS: SkillGroup[] = [
       {
         id: 'canvas',
         label: { vi: 'Canvas', en: 'Canvas' },
-        projects: ['Một ngày làm shipper', 'AgentMesh'],
+        projects: ['Một ngày làm shipper'],
         evidence: {
-          vi: 'Vẽ hiệu ứng hạt chuyển động trong game và sơ đồ các nút AI tương tác.',
-          en: 'Draws live particle scenes in games and interactive AI node graphs.',
+          vi: 'Vẽ hiệu ứng đường chạy và hạt chuyển động mượt trong game giao hàng.',
+          en: 'Draws road motion and live particle effects in the delivery game.',
         },
       },
       {
@@ -211,7 +211,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       {
         id: 'service-worker',
         label: { vi: 'Service Worker', en: 'Service Worker' },
-        projects: ['Một ngày làm shipper', 'AgentMesh'],
+        projects: ['Một ngày làm shipper'],
         evidence: {
           vi: 'Lưu đệm tài nguyên hợp lý để ứng dụng mở nhanh và chạy được khi offline.',
           en: 'Caches app assets cleanly for quick startup and reliable offline use.',
@@ -284,7 +284,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       {
         id: 'git',
         label: { vi: 'Git', en: 'Git' },
-        projects: ['Một ngày làm shipper', 'Marginal', 'Team Quiz Battle', 'SnapTask Android', 'TMS Mini v2.0', 'AgentMesh'],
+        projects: ['Một ngày làm shipper', 'Marginal', 'Team Quiz Battle', 'SnapTask Android', 'TMS Mini v2.0', 'Pitchside'],
         evidence: {
           vi: 'Tách nhánh riêng khi muốn thử giao diện mới để bản mọi người đang xem luôn an toàn.',
           en: 'Separates visual experiments onto feature branches to keep main safe.',
@@ -293,7 +293,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       {
         id: 'github',
         label: { vi: 'GitHub', en: 'GitHub' },
-        projects: ['Một ngày làm shipper', 'Marginal', 'Team Quiz Battle', 'SnapTask Android', 'TMS Mini v2.0', 'AgentMesh'],
+        projects: ['Một ngày làm shipper', 'Marginal', 'Team Quiz Battle', 'SnapTask Android', 'TMS Mini v2.0', 'Pitchside'],
         evidence: {
           vi: 'Lưu trữ mã nguồn từng dự án và tự động đẩy bản dựng mới lên web khi cập nhật.',
           en: 'Hosts project repositories and triggers automatic deploys on push.',
@@ -302,7 +302,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       {
         id: 'playwright',
         label: { vi: 'Playwright', en: 'Playwright' },
-        projects: ['Một ngày làm shipper', 'AgentMesh'],
+        projects: ['Một ngày làm shipper'],
         evidence: {
           vi: 'Chạy kiểm thử tự động các luồng bấm chính để bắt lỗi giao diện trước khi đưa lên mạng.',
           en: 'Runs automated checks across core user clicks before shipping builds.',
@@ -311,7 +311,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       {
         id: 'python-build-scripts',
         label: { vi: 'Python build scripts', en: 'Python build scripts' },
-        projects: ['Một ngày làm shipper', 'AgentMesh'],
+        projects: ['Một ngày làm shipper'],
         evidence: {
           vi: 'Viết script Python gộp các module nhỏ thành một file game hoàn chỉnh.',
           en: 'Bundles modular game source files into one playable output with Python.',

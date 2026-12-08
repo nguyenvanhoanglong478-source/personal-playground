@@ -15,7 +15,7 @@ export interface ProjectItem {
     | 'team-quiz-battle'
     | 'snaptask-android'
     | 'mini-tms-project'
-    | 'agent-mesh';
+    | 'world-cup-2026';
   indexNumber: string;
   title: string;
   subtitle: BilingualText;
@@ -297,55 +297,55 @@ export const PROJECTS_DATA: ProjectItem[] = [
     ],
   },
   {
-    id: 'agent-mesh',
+    id: 'world-cup-2026',
     indexNumber: '06',
-    title: 'AgentMesh',
+    title: 'Pitchside',
     subtitle: {
-      vi: 'Mô phỏng và giám sát mạng tác nhân AI',
-      en: 'Multi-agent AI swarm monitor',
+      vi: 'Theo dõi lịch đấu và bảng xếp hạng bóng đá trực tiếp',
+      en: 'Live football match center & standings',
     },
     description: {
-      vi: 'Công cụ web mô phỏng cách nhiều tác nhân AI trao đổi việc với nhau và chờ người duyệt trước các bước quan trọng. Mình thiết kế giao diện sơ đồ nút mạng trên Canvas, luồng log trực tiếp và cấu hình chạy offline.',
-      en: 'A browser tool simulating how multiple AI agents pass tasks and pause for human approval on risky steps. I built the Canvas node graph, live event log, and offline PWA mode.',
+      vi: 'Web app theo dõi lịch thi đấu, tỷ số trực tiếp và bảng xếp hạng cho 6 giải bóng đá hàng đầu qua dữ liệu ESPN API. Mình tự code phần đồng bộ trận đấu theo phút, sơ đồ đội hình chiến thuật bằng SVG, đổi múi giờ, ba ngôn ngữ và hai giao diện sáng tối.',
+      en: 'A live match center tracking fixtures, scores, and standings across 6 major football leagues from the ESPN API. I built the minute-by-minute sync, SVG tactical pitch lineups, timezone switcher, 3-language support, and light/dark themes.',
     },
-    repoUrl: 'https://github.com/nguyenvanhoanglong478-source/AgentMesh',
-    liveUrl: 'https://nguyenvanhoanglong478-source.github.io/AgentMesh/',
-    previewImage: './projects/agent-mesh.webp',
+    repoUrl: 'https://github.com/nguyenvanhoanglong478-source/World-Cup-2026',
+    liveUrl: 'https://nguyenvanhoanglong478-source.github.io/World-Cup-2026/',
+    previewImage: './projects/world-cup-2026.webp',
     previewAlt: {
-      vi: 'Giao diện trực quan hóa mạng đa tác nhân AI AgentMesh với đồ thị nút, dòng sự kiện và thông số bối cảnh',
-      en: 'AgentMesh multi-agent swarm visualizer showing live node graph, event stream, and agent telemetry',
+      vi: 'Giao diện trung tâm trận đấu bóng đá Pitchside hiển thị thanh 6 giải đấu, lịch thi đấu trực tiếp và bảng xếp hạng',
+      en: 'Pitchside football match center showing 6 top leagues, live fixture cards, and standings view',
     },
     technologies: [
-      {
-        name: 'Canvas',
-        category: 'framework',
-        detail: {
-          vi: 'Vẽ sơ đồ các nút tác nhân và luồng tin nhắn chạy qua lại giữa chúng.',
-          en: 'Draws live agent node graphs and message paths between nodes.',
-        },
-      },
       {
         name: 'HTML, CSS, JavaScript',
         category: 'language',
         detail: {
-          vi: 'Điều khiển kịch bản chạy thử, bộ lọc log và cổng duyệt thủ công.',
-          en: 'Drives scenario simulation, log filters, and manual approval gates.',
+          vi: 'Code toàn bộ bộ lọc lịch đấu, đổi múi giờ, đa ngôn ngữ và lưu cài đặt trên máy.',
+          en: 'Drives match filters, timezone conversion, multi-language switching, and saved preferences.',
         },
       },
       {
-        name: 'Service Worker',
-        category: 'deploy',
-        detail: {
-          vi: 'Giữ web app cài được lên máy và mở dùng mượt ngay cả khi ngoại tuyến.',
-          en: 'Caches the app locally so it installs and runs without network access.',
-        },
-      },
-      {
-        name: 'Playwright',
+        name: 'ESPN Football API',
         category: 'tool',
         detail: {
-          vi: 'Kiểm thử tự động kịch bản tương tác và luồng sự kiện trên màn hình.',
-          en: 'Runs automated tests on graph interactions and telemetry events.',
+          vi: 'Lấy lịch thi đấu, tỷ số trực tiếp, diễn biến, thống kê và bảng xếp hạng tự động mỗi phút.',
+          en: 'Fetches live scores, fixtures, match events, stats, and standings on a 1-minute refresh.',
+        },
+      },
+      {
+        name: 'SVG',
+        category: 'framework',
+        detail: {
+          vi: 'Vẽ sơ đồ sân cỏ và bố trí đội hình xuất phát theo chiến thuật từng trận đấu.',
+          en: 'Draws the tactical pitch and positions starting XI lineups by match formation.',
+        },
+      },
+      {
+        name: 'GitHub Pages',
+        category: 'deploy',
+        detail: {
+          vi: 'Xuất bản bản web tĩnh chạy thẳng trên trình duyệt máy tính và điện thoại.',
+          en: 'Hosts the static match center live for both desktop and mobile browsers.',
         },
       },
     ],

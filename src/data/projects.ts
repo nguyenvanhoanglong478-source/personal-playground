@@ -15,7 +15,7 @@ export interface ProjectItem {
     | 'team-quiz-battle'
     | 'snaptask-android'
     | 'mini-tms-project'
-    | 'world-cup-2026';
+    | 'pitchside';
   indexNumber: string;
   title: string;
   subtitle: BilingualText;
@@ -297,7 +297,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     ],
   },
   {
-    id: 'world-cup-2026',
+    id: 'pitchside',
     indexNumber: '06',
     title: 'Pitchside',
     subtitle: {
@@ -308,9 +308,9 @@ export const PROJECTS_DATA: ProjectItem[] = [
       vi: 'Web app theo dõi lịch thi đấu, tỷ số trực tiếp và bảng xếp hạng cho 6 giải bóng đá hàng đầu qua dữ liệu ESPN API. Mình tự code phần đồng bộ trận đấu theo phút, sơ đồ đội hình chiến thuật bằng SVG, đổi múi giờ, ba ngôn ngữ và hai giao diện sáng tối.',
       en: 'A live match center tracking fixtures, scores, and standings across 6 major football leagues from the ESPN API. I built the minute-by-minute sync, SVG tactical pitch lineups, timezone switcher, 3-language support, and light/dark themes.',
     },
-    repoUrl: 'https://github.com/nguyenvanhoanglong478-source/World-Cup-2026',
-    liveUrl: 'https://nguyenvanhoanglong478-source.github.io/World-Cup-2026/',
-    previewImage: './projects/world-cup-2026.webp',
+    repoUrl: 'https://github.com/nguyenvanhoanglong478-source/PitchSide',
+    liveUrl: 'https://pitchside-23h.pages.dev/',
+    previewImage: './projects/pitchside.webp',
     previewAlt: {
       vi: 'Giao diện trung tâm trận đấu bóng đá Pitchside hiển thị thanh 6 giải đấu, lịch thi đấu trực tiếp và bảng xếp hạng',
       en: 'Pitchside football match center showing 6 top leagues, live fixture cards, and standings view',
@@ -341,11 +341,11 @@ export const PROJECTS_DATA: ProjectItem[] = [
         },
       },
       {
-        name: 'GitHub Pages',
+        name: 'Cloudflare & GitHub Pages',
         category: 'deploy',
         detail: {
-          vi: 'Xuất bản bản web tĩnh chạy thẳng trên trình duyệt máy tính và điện thoại.',
-          en: 'Hosts the static match center live for both desktop and mobile browsers.',
+          vi: 'Triển khai đồng thời bản web tĩnh trên Cloudflare Pages và GitHub Pages cho máy tính lẫn điện thoại.',
+          en: 'Hosts the static match center live on both Cloudflare Pages and GitHub Pages.',
         },
       },
     ],

@@ -49,7 +49,16 @@ export function useSmoothScroll(disabled: boolean): SmoothScrollApi {
       attributeFilter: ['style'],
     });
 
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => {
+            lenis.resize();
+          })
+        : null;
+    resizeObserver?.observe(document.body);
+
     return () => {
+      resizeObserver?.disconnect();
       bodyObserver.disconnect();
       window.cancelAnimationFrame(rafId);
       lenis.destroy();
@@ -61,7 +70,20 @@ export function useSmoothScroll(disabled: boolean): SmoothScrollApi {
     (target: number | HTMLElement, options?: { immediate?: boolean }) => {
       const lenis = lenisRef.current;
       if (lenis) {
-        lenis.scrollTo(target, { immediate: Boolean(options?.immediate) });
+        lenis.resize();
+        const currentY = window.scrollY;
+        if (
+          typeof target === 'number' &&
+          Math.abs(currentY - lenis.targetScroll) > 1
+        ) {
+          lenis.animatedScroll = currentY;
+          lenis.targetScroll = currentY;
+        }
+        lenis.scrollTo(target, {
+          immediate: Boolean(options?.immediate),
+          force: true,
+          duration: options?.immediate ? 0 : 0.75,
+        });
         return;
       }
       if (typeof target === 'number') {

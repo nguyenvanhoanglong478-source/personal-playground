@@ -397,7 +397,7 @@ html[data-theme='dark'] .editorial-watermark {
 
 .pokemon-gba-dialog {
   position: relative;
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   border: 2px solid var(--text-primary);
   background-color: var(--bg-surface);
   color: var(--text-primary);

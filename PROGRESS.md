@@ -840,6 +840,23 @@ Cập nhật lần cuối: 2026-11-14
   - `AGENT_MESH_HITS: []`, `COMMENT_HITS: []`, `cmd /c "npm run verify"` thoát `0` (`dist/assets/index-bpGp5pP0.js 129.61 kB`, `dist/assets/index-BUnH1ush.css 74.28 kB`).
   - Playwright trên `dist/` (`1440px`, `820px`, `375px`): `#project-world-cup-2026` hiển thị `world-cup-2026.webp` (`1200×750`), hộp thoại phóng to `06 / 06 · Pitchside` đóng bằng `Escape` trả cuộn sạch, chuyển `EN` không còn chuỗi `AgentMesh`, `0` lỗi console/page/CSP và `0` tràn ngang.
 
+## 59. Cập Nhật Link Dự Án Git/Live, Cân Đối Bố Cục Playground, Bỏ Nút Đèn Bàn/Khung Giờ & Sửa Back To Top
+
+- **Cập nhật link Git & Live (`src/data/projects.ts`, `public/projects/pitchside.webp`, `public/sitemap.xml`)**:
+  - Rà soát toàn bộ 6 dự án đối chiếu với GitHub `nguyenvanhoanglong478-source` và Cloudflare Pages: phát hiện repo `World-Cup-2026` đã đổi tên sang **`PitchSide`** và triển khai bản mới trên Cloudflare Pages (`https://pitchside-23h.pages.dev/`) cùng GitHub Pages (`https://nguyenvanhoanglong478-source.github.io/PitchSide/`), trong khi link cũ `/World-Cup-2026/` trả `404`.
+  - Cập nhật mục `06` sang `id: 'pitchside'`, `repoUrl: 'https://github.com/nguyenvanhoanglong478-source/PitchSide'`, `liveUrl: 'https://pitchside-23h.pages.dev/'`, thẻ công nghệ `Cloudflare & GitHub Pages`, xóa `public/projects/world-cup-2026.webp` và thay bằng ảnh chụp trực tiếp mới `public/projects/pitchside.webp` (`1200×750`, `44.3 KB`); xác nhận HTTP `200` cho toàn bộ repo và link live của `Deliver-Simulator`, `Marginal`, `snaptask-android`, `mini-tms-project`, `PitchSide`.
+- **Bỏ nút Đèn bàn & các nút Sáng / Làm việc / Tối / Đi ngủ (`src/components/workspace/WorkspacePage.tsx`, `src/data/workspace.ts`)**:
+  - Gỡ nút bật/tắt `Đèn bàn` khỏi đầu mục và gỡ toàn bộ hàng nút `Tự động · Giờ VN`, `Sáng`, `Làm việc`, `Tối`, `Đi ngủ`, dọn các nhãn thừa trong `WORKSPACE_UI_LABELS`; phòng pixel và đèn bàn tự động đồng bộ hoàn toàn theo giờ Việt Nam (`GMT+7`).
+- **Cân đối lại bố cục Playground (`WorkspacePage.tsx`, `FavoriteGamesCard.tsx`, `PokemonPackSection.tsx`, `src/styles/base.css`, `DESIGN.md`)**:
+  - Chuyển `01 / PLAYGROUND` sang cấu trúc 2 tầng: Tầng 1 (`lg:grid-cols-12 items-stretch`) đặt Phòng pixel (`8` cột) ngang đáy chính xác `0px` (`426px = 426px` cả khi Spotify nghỉ lẫn đang phát Demo) với cột phải (`4` cột) gồm **Hộp thoại phòng GBA** (`flex-1`, đổi sang bo góc vuông `--radius-card`, thêm dòng gợi ý tương tác) đặt trên **Long đang nghe** (`shrink-0`); Tầng 2 đặt **Game hay chơi** trọn `12` cột với lưới đối xứng `4×2` (`lg:grid-cols-4`) / `2×4` (`sm:grid-cols-2`).
+  - Đồng nhất tiêu đề `02 / GÓC MỞ THẺ POKÉMON` (`lg:col-span-7` / `lg:col-span-5` bỏ `lg:text-right` tránh rớt từ lẻ) kèm đường kẻ phân cách mảnh và nhịp padding cân đối.
+- **Sửa nút Về đầu trang trong Playground (`Footer.tsx`, `App.tsx`, `useSmoothScroll.ts`)**:
+  - Thay liên kết cứng `href="#hero"` (không tồn tại trong DOM của tab `Playground`) sang nút `<button type="button" onClick={onScrollToTop}>` cho cả nút **Về đầu trang ↑** lẫn logo chân trang; bổ sung `ResizeObserver` và đồng bộ `window.scrollY` với `Lenis` (`force: true`, `duration: 0.75s`) để cuộn mượt về `y = 0` trong mọi trạng thái trên cả hai tab.
+- **Kiểm chứng**:
+  - `WORLD_CUP_HITS: []`, `COMMENT_HITS: []`, `impeccable detect --json` trả `[]`, `PokemonProfileCard.tsx` giữ nguyên `0` dòng đổi, `cmd /c "npm run verify"` thoát `0`.
+  - Playwright trên `dist/` (`1440px` Sáng & Tối, `1024px`, `820px`, `375px`): kiểm chứng `#project-pitchside`, `bottomDelta === 0` (`426px = 426px`) cả khi Spotify Demo chạy, lưới game `4×2` chuẩn, `0` nút đèn bàn/khung giờ, nút `Về đầu trang` & logo chân trang đưa `window.scrollY` về `0` ngay trong `?tab=playground`, `0` lỗi console/page/CSP và `0` tràn ngang.
+
+
 
 
 

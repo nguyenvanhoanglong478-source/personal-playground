@@ -54,7 +54,6 @@ interface WorkspaceConfig {
 interface WorkspaceUiLabels {
   sectionTag: string;
   title: string;
-  autoModeLabel: string;
   gmtSuffix: string;
   spotifyHeader: string;
   spotifyDemoBtn: string;
@@ -62,9 +61,6 @@ interface WorkspaceUiLabels {
   spotifyIdleText: string;
   gamesHeader: string;
   gamesListAriaLabel: string;
-  lampToggleBtn: string;
-  lampOnLabel: string;
-  lampOffLabel: string;
   spotifyLiveBadge: string;
   spotifyDemoBadge: string;
   spotifyPausedBadge: string;
@@ -302,7 +298,6 @@ export const WORKSPACE_UI_LABELS: Record<Locale, WorkspaceUiLabels> = {
   vi: {
     sectionTag: '01 / PLAYGROUND',
     title: 'Playground của Long',
-    autoModeLabel: 'Tự động · Giờ VN',
     gmtSuffix: 'GMT+7',
     spotifyHeader: 'Long đang nghe',
     spotifyDemoBtn: 'Nghe thử Lofi',
@@ -310,9 +305,6 @@ export const WORKSPACE_UI_LABELS: Record<Locale, WorkspaceUiLabels> = {
     spotifyIdleText: 'Hiện chưa phát bài nào',
     gamesHeader: 'Game hay chơi',
     gamesListAriaLabel: 'Danh sách game hay chơi của Long',
-    lampToggleBtn: 'Đèn bàn',
-    lampOnLabel: 'Đang bật',
-    lampOffLabel: 'Đang tắt',
     spotifyLiveBadge: 'Trực tiếp',
     spotifyDemoBadge: 'Demo',
     spotifyPausedBadge: 'Tạm dừng',
@@ -330,7 +322,6 @@ export const WORKSPACE_UI_LABELS: Record<Locale, WorkspaceUiLabels> = {
   en: {
     sectionTag: '01 / PLAYGROUND',
     title: "Long's Playground",
-    autoModeLabel: 'Auto · VN Time',
     gmtSuffix: 'GMT+7',
     spotifyHeader: 'Long is listening',
     spotifyDemoBtn: 'Play Lo-fi Demo',
@@ -338,9 +329,6 @@ export const WORKSPACE_UI_LABELS: Record<Locale, WorkspaceUiLabels> = {
     spotifyIdleText: 'Nothing playing right now',
     gamesHeader: 'Games I Play',
     gamesListAriaLabel: "Long's favorite games list",
-    lampToggleBtn: 'Desk lamp',
-    lampOnLabel: 'On',
-    lampOffLabel: 'Off',
     spotifyLiveBadge: 'Live',
     spotifyDemoBadge: 'Demo',
     spotifyPausedBadge: 'Paused',

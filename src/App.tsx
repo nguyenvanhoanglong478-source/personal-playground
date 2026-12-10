@@ -231,6 +231,10 @@ export function App() {
     [activeTab, scrollToSectionElement, shouldReduceMotion]
   );
 
+  const handleScrollToTop = useCallback(() => {
+    scrollTo(0, { immediate: shouldReduceMotion });
+  }, [scrollTo, shouldReduceMotion]);
+
   const toggleTheme = useCallback(() => {
     const nextTheme = theme === 'dark' ? 'light' : 'dark';
     runViewTransition(
@@ -296,7 +300,11 @@ export function App() {
         )}
       </main>
 
-      <Footer locale={locale} theme={theme} />
+      <Footer
+        locale={locale}
+        theme={theme}
+        onScrollToTop={handleScrollToTop}
+      />
     </div>
   );
 }

@@ -9,9 +9,14 @@ import { openContactMailto } from '../../utils/contactProtection';
 interface FooterProps {
   locale: Locale;
   theme: 'light' | 'dark';
+  onScrollToTop: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ locale, theme }) => {
+export const Footer: React.FC<FooterProps> = ({
+  locale,
+  theme,
+  onScrollToTop,
+}) => {
   const t = UI_LABELS[locale].footer;
   const footerRef = useRef<HTMLElement | null>(null);
   const [isInView, setIsInView] = useState(false);
@@ -40,16 +45,17 @@ export const Footer: React.FC<FooterProps> = ({ locale, theme }) => {
     >
       <FooterPet locale={locale} theme={theme} active={isInView} />
       <div className="folio-container flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
-        <a
-          href="#hero"
-          className="group inline-flex min-h-[40px] cursor-pointer items-center gap-2.5 text-folio-ink"
+        <button
+          type="button"
+          onClick={onScrollToTop}
+          className="group inline-flex min-h-[40px] cursor-pointer items-center gap-2.5 text-left text-folio-ink"
           aria-label="Long Hoàng Logo"
         >
           <BrandLogo size={30} showAura={false} className="text-folio-ink" />
           <div className="font-serif text-sm font-semibold text-folio-ink sm:text-[0.95rem]">
             {t.colophon}
           </div>
-        </a>
+        </button>
 
         <div className="flex flex-wrap items-center gap-2">
           <button
@@ -74,10 +80,14 @@ export const Footer: React.FC<FooterProps> = ({ locale, theme }) => {
             </a>
           ))}
 
-          <a href="#hero" className="folio-btn-compact">
+          <button
+            type="button"
+            onClick={onScrollToTop}
+            className="folio-btn-compact"
+          >
             <span>{t.backToTop}</span>
             <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
+          </button>
         </div>
       </div>
     </footer>

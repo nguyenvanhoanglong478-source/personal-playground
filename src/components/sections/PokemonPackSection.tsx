@@ -31,12 +31,12 @@ export const PokemonPackSection: React.FC<PokemonPackSectionProps> = ({
   return (
     <section
       id="packs"
-      className="folio-section scroll-mt-14 overflow-x-clip !pb-20"
+      className="folio-section scroll-mt-14 overflow-x-clip border-t border-folio-border/70 !pb-16 !pt-10 sm:!pb-20 sm:!pt-12"
       aria-labelledby="packs-heading"
     >
       <div className="folio-container">
         <div className="folio-section-header grid grid-cols-1 gap-3 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-7">
             <div className="flex items-center gap-2 font-mono text-[11.5px] font-semibold text-folio-muted">
               <PackageOpen
                 className="h-3.5 w-3.5 text-folio-ink"
@@ -48,7 +48,7 @@ export const PokemonPackSection: React.FC<PokemonPackSectionProps> = ({
               {t.heading}
             </h2>
           </div>
-          <p className="text-sm leading-relaxed text-folio-muted lg:col-span-6 lg:text-right">
+          <p className="text-sm leading-relaxed text-folio-muted sm:text-[0.95rem] lg:col-span-5">
             {t.subheading}
           </p>
         </div>
